@@ -1,0 +1,27 @@
+machine Registration /* Clause rfc5891-4. Insertion stores the A-label. The U-label is not that A-label. */
+
+sees IdnaRegistration
+
+variables
+  phase /* pending, then inserted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event insert /* Register by inserting the A-label. A failed validation does not enable insert. */
+  any u a
+  where
+  @grd_phase phase=pending
+  @grd_u u∈ULabel
+  @grd_a a∈ALabel
+  then
+  @act_phase phase ≔ inserted
+  end
+
+end

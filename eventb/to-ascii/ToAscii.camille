@@ -1,0 +1,29 @@
+machine ToAscii /* Clause uts46-4-2. When no error was recorded, ToASCII returns the ASCII domain name. The prospective name and the returned name stay distinct. */
+
+sees IdnaToAscii
+
+variables
+  phase /* pending, then asciiForm. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event toAscii /* Return the ASCII form. An error disables the return. */
+  any source result clean
+  where
+  @grd_phase phase=pending
+  @grd_source source∈DomainName
+  @grd_result result∈DomainName
+  @grd_clean clean∈BOOL
+  @grd_ok clean=TRUE
+  then
+  @act_phase phase ≔ asciiForm
+  end
+
+end

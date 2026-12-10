@@ -1,0 +1,35 @@
+machine ToAsciiFailure_flag /* Superposition. phase is retained. failedFlag is the concrete view of the failure value. The gluing invariant is phase = failed exactly when failedFlag is TRUE. */
+
+refines ToAsciiFailure
+
+sees IdnaToAsciiFailure
+
+variables
+  phase /* Retained from ToAsciiFailure. */
+  failedFlag /* A failure value was returned. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag failedFlag∈BOOL
+  @glue phase=failed⇔failedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag failedFlag ≔ FALSE
+  end
+
+  event fail /* Same guards as the abstract failure. Sets the flag. */
+  refines fail
+  any clean
+  where
+  @grd_phase phase=pending
+  @grd_clean clean∈BOOL
+  @grd_bad clean=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_flag failedFlag ≔ TRUE
+  end
+
+end

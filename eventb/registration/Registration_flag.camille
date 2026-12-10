@@ -1,0 +1,35 @@
+machine Registration_flag /* Superposition. phase is retained. inZone is the concrete view of insertion. The gluing invariant is phase = inserted exactly when inZone is TRUE. */
+
+refines Registration
+
+sees IdnaRegistration
+
+variables
+  phase /* Retained from Registration. */
+  inZone /* The A-label is in the zone. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_zone inZone∈BOOL
+  @glue phase=inserted⇔inZone=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_zone inZone ≔ FALSE
+  end
+
+  event insert /* Same guards as the abstract insertion. Sets the zone flag. */
+  refines insert
+  any u a
+  where
+  @grd_phase phase=pending
+  @grd_u u∈ULabel
+  @grd_a a∈ALabel
+  then
+  @act_phase phase ≔ inserted
+  @act_flag inZone ≔ TRUE
+  end
+
+end

@@ -1,0 +1,35 @@
+machine ToUnicode_flag /* Superposition. phase is retained. produced is the concrete view of the Unicode string. The gluing invariant is phase = unicodeForm exactly when produced is TRUE. */
+
+refines ToUnicode
+
+sees IdnaToUnicode
+
+variables
+  phase /* Retained from ToUnicode. */
+  produced /* The Unicode form was produced. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_produced produced∈BOOL
+  @glue phase=unicodeForm⇔produced=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_produced produced ≔ FALSE
+  end
+
+  event toUnicode /* Same guards as the abstract production. Sets the flag. */
+  refines toUnicode
+  any source result
+  where
+  @grd_phase phase=pending
+  @grd_source source∈DomainName
+  @grd_result result∈DomainName
+  then
+  @act_phase phase ≔ unicodeForm
+  @act_flag produced ≔ TRUE
+  end
+
+end

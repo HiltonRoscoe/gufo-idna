@@ -1,0 +1,14 @@
+context IdnaToUnicode /* Carriers for clause uts46-4-3. DomainName is the closure class of the converted string. Phase is machine state. */
+
+sets
+  DomainName /* Individuals of idna:DomainName. */
+  Phase /* pending or unicodeForm. Not an OWL class. */
+
+constants
+  pending
+  unicodeForm
+
+axioms
+  @phases partition(Phase,{pending},{unicodeForm}) /* The two phases are distinct and exhaust Phase. */
+
+end

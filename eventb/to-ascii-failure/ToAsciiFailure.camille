@@ -1,0 +1,27 @@
+machine ToAsciiFailure /* Clause uts46-4-2. When an error was recorded, ToASCII returns a failure value and does not return the ASCII name. */
+
+sees IdnaToAsciiFailure
+
+variables
+  phase /* pending, then failed. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event fail /* Return the failure value. A clean input does not enable fail. */
+  any clean
+  where
+  @grd_phase phase=pending
+  @grd_clean clean∈BOOL
+  @grd_bad clean=FALSE
+  then
+  @act_phase phase ≔ failed
+  end
+
+end

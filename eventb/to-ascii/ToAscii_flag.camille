@@ -1,0 +1,37 @@
+machine ToAscii_flag /* Superposition. phase is retained. returned is the concrete view of the ASCII result. The gluing invariant is phase = asciiForm exactly when returned is TRUE. */
+
+refines ToAscii
+
+sees IdnaToAscii
+
+variables
+  phase /* Retained from ToAscii. */
+  returned /* The ASCII form was returned. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_returned returned∈BOOL
+  @glue phase=asciiForm⇔returned=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_returned returned ≔ FALSE
+  end
+
+  event toAscii /* Same guards as the abstract return. Sets the flag. */
+  refines toAscii
+  any source result clean
+  where
+  @grd_phase phase=pending
+  @grd_source source∈DomainName
+  @grd_result result∈DomainName
+  @grd_clean clean∈BOOL
+  @grd_ok clean=TRUE
+  then
+  @act_phase phase ≔ asciiForm
+  @act_flag returned ≔ TRUE
+  end
+
+end

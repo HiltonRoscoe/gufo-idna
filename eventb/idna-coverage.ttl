@@ -1,0 +1,745 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentences of the pinned IDNA editions considered for Event-B.
+# Not part of the reasoned ontology. This document imports the coverage
+# vocabulary and does not import https://hiltonroscoe.com/ns/gufo/idna#idna.
+
+<https://hiltonroscoe.com/ns/gufo/idna#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "IDNA Event-B coverage"@en ;
+    rdfs:comment "One row per behavioral sentence. Developments are the directories under eventb/. The reasoned modules do not import this vocabulary."@en .
+
+# --- punycode-conversion ---
+
+idna:EventB-punycode-ULabel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.4" ;
+    ebcov:status "context" ;
+    ebcov:subject idna:ULabel ;
+    ebcov:rodinComponent "IdnaPunycode.buc" ;
+    ebcov:rodinElement "ULabel" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ULabel; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/idna#Label. Carrier set of U-labels. The class, its disjointness from an A-label, and Normalization Form C stay in ontology/idna.ttl."@en ;
+    rdfs:label "U-label carrier"@en .
+
+idna:EventB-punycode-ALabel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.4" ;
+    ebcov:status "context" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rodinComponent "IdnaPunycode.buc" ;
+    ebcov:rodinElement "ALabel" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/idna#XnLabel. Carrier set of A-labels. The class stays in ontology/idna.ttl and is not identified with a U-label."@en ;
+    rdfs:label "A-label carrier"@en .
+
+idna:EventB-punycode-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "IdnaPunycode.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending converted. Machine state. carrier: none. pending and converted are not a gUFO class and not a second copy of an OWL enumeration."@en ;
+    rdfs:label "conversion phase"@en .
+
+idna:EventB-punycode-convert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rodinComponent "PunycodeConversion.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "u∈ULabel" ;
+    ebcov:guard "a∈ALabel" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#PunycodeConversion; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Transition; claim: a U-label is converted and phase=converted. Clause rfc5891-4.4 converts the resulting U-label into an A-label by Punycode and the ACE prefix. The U-label and the A-label are different parameters. The machine does not equate them. A Punycode failure cannot occur for that U-label, apart from the length test, which is not this after-state."@en ;
+    rdfs:label "convert a U-label"@en .
+
+idna:EventB-punycode-convert-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rodinComponent "PunycodeConversion_flag.bum" ;
+    ebcov:rodinElement "convert" ;
+    ebcov:refines "convert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "u∈ULabel" ;
+    ebcov:guard "a∈ALabel" ;
+    ebcov:action "phase ≔ converted" ;
+    ebcov:action "prefixed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#PunycodeConversion; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Transition; claim: a U-label is converted and phase=converted. The concrete conversion refines the abstract conversion and records that the ACE prefix was added. The prefix individual stays the enumeration in ontology/idna.ttl."@en ;
+    rdfs:label "convert a U-label, prefix flag"@en .
+
+idna:EventB-punycode-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PunycodeConversion_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#PunycodeConversion; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Transition; claim: a U-label is converted and phase=converted. phase = converted exactly when prefixed is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "conversion gluing invariant"@en .
+
+# --- registration ---
+
+idna:EventB-registration-ULabel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "context" ;
+    ebcov:subject idna:ULabel ;
+    ebcov:rodinComponent "IdnaRegistration.buc" ;
+    ebcov:rodinElement "ULabel" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ULabel; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/idna#Label. Carrier set witnessed by insertion. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "registration U-label carrier"@en .
+
+idna:EventB-registration-ALabel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "context" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rodinComponent "IdnaRegistration.buc" ;
+    ebcov:rodinElement "ALabel" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/idna#XnLabel. Carrier set of the label that insertion stores. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "registration A-label carrier"@en .
+
+idna:EventB-registration-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "IdnaRegistration.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending inserted. Machine state. carrier: none. pending and inserted are not a gUFO class."@en ;
+    rdfs:label "insertion phase"@en .
+
+idna:EventB-registration-insert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "machine" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rodinComponent "Registration.bum" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "u∈ULabel" ;
+    ebcov:guard "a∈ALabel" ;
+    ebcov:action "phase ≔ inserted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Registration; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Transition; claim: an A-label is inserted and phase=inserted. Clause rfc5891-4 ends by registering the label, which inserts the A-label into a zone. The U-label that was validated and the A-label that is stored are different parameters. A hyphen failure, a leading combining mark, a disallowed or unassigned character, a contextual failure, a bidi failure, or a failed pair check disables insert. Those codes are guards in the sense that insert does not fire; they are not subjects. A registry rejection is idna:EventB-rfc5891-4-3."@en ;
+    rdfs:label "insert an A-label"@en .
+
+idna:EventB-registration-insert-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rodinComponent "Registration_flag.bum" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "u∈ULabel" ;
+    ebcov:guard "a∈ALabel" ;
+    ebcov:action "phase ≔ inserted" ;
+    ebcov:action "inZone ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Registration; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Transition; claim: an A-label is inserted and phase=inserted. The concrete insertion refines the abstract insertion and raises the zone flag. The zone is not a class of this closure."@en ;
+    rdfs:label "insert an A-label, zone flag"@en .
+
+idna:EventB-registration-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Registration_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Registration; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Transition; claim: an A-label is inserted and phase=inserted. phase = inserted exactly when inZone is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "insertion gluing invariant"@en .
+
+idna:EventB-rfc5891-4-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Registration; carrier: none; class: Undetermined; claim: unresolved. Clause rfc5891-4 lets a registry accept a pair of A-label and U-label, an A-label alone, or a U-label alone, and it recommends the A-label forms without requiring one. The edition does not choose a single input form."@en ;
+    rdfs:label "registration input forms"@en .
+
+idna:EventB-rfc5891-4-nfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Registration; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax15#. The registration input must be Unicode in Normalization Form C. That form is the cited annex. https://hiltonroscoe.com/ns/gufo/idna#idna does not import it. The insertion machine does not name the form."@en ;
+    rdfs:label "registration normalization form"@en .
+
+# --- to-ascii ---
+
+idna:EventB-toascii-DomainName a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "context" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rodinComponent "IdnaToAscii.buc" ;
+    ebcov:rodinElement "DomainName" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#Label. Carrier set of domain names. The prospective name and the returned name are two individuals of this class. A domain name is not a label. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "ToASCII domain-name carrier"@en .
+
+idna:EventB-toascii-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "IdnaToAscii.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending asciiForm. Machine state. carrier: none. pending and asciiForm are not a gUFO class."@en ;
+    rdfs:label "ToASCII success phase"@en .
+
+idna:EventB-toascii-return a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "machine" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rodinComponent "ToAscii.bum" ;
+    ebcov:rodinElement "toAscii" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈DomainName" ;
+    ebcov:guard "result∈DomainName" ;
+    ebcov:guard "clean∈BOOL" ;
+    ebcov:guard "clean=TRUE" ;
+    ebcov:action "phase ≔ asciiForm" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Transition; claim: no error was recorded and phase=asciiForm. Clause uts46-4-2 joins the labels and returns that ASCII domain name when steps 1 through 4 recorded no error. source and result are different parameters. The code-point map, Normalization Form C, and the DNS length test are separate rows. They are not subjects."@en ;
+    rdfs:label "ToASCII returns the ASCII name"@en .
+
+idna:EventB-toascii-return-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rodinComponent "ToAscii_flag.bum" ;
+    ebcov:rodinElement "toAscii" ;
+    ebcov:refines "toAscii" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈DomainName" ;
+    ebcov:guard "result∈DomainName" ;
+    ebcov:guard "clean∈BOOL" ;
+    ebcov:guard "clean=TRUE" ;
+    ebcov:action "phase ≔ asciiForm" ;
+    ebcov:action "returned ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Transition; claim: no error was recorded and phase=asciiForm. The concrete return refines the abstract return and raises the flag."@en ;
+    rdfs:label "ToASCII return, flag"@en .
+
+idna:EventB-toascii-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ToAscii_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Transition; claim: no error was recorded and phase=asciiForm. phase = asciiForm exactly when returned is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "ToASCII success gluing invariant"@en .
+
+# --- to-ascii-failure ---
+
+idna:EventB-toascii-failure-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "IdnaToAsciiFailure.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending failed. Machine state. carrier: none. pending and failed are not a gUFO class and not the success phase."@en ;
+    rdfs:label "ToASCII failure phase"@en .
+
+idna:EventB-toascii-fail a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ToAsciiFailure.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "clean∈BOOL" ;
+    ebcov:guard "clean=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: none; class: Transition; claim: an error was recorded and phase=failed. Clause uts46-4-2 returns a failure value when an error was recorded, and it says no DNS lookup should be done. failed is not a gUFO class. This after-state is not asciiForm, so the event is its own abstract machine. carrier: none."@en ;
+    rdfs:label "ToASCII returns a failure"@en .
+
+idna:EventB-toascii-fail-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ToAsciiFailure_flag.bum" ;
+    ebcov:rodinElement "fail" ;
+    ebcov:refines "fail" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "clean∈BOOL" ;
+    ebcov:guard "clean=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "failedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: none; class: Transition; claim: an error was recorded and phase=failed. The concrete failure refines the abstract failure and raises the flag."@en ;
+    rdfs:label "ToASCII failure, flag"@en .
+
+idna:EventB-toascii-fail-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ToAsciiFailure_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: none; class: Transition; claim: an error was recorded and phase=failed. phase = failed exactly when failedFlag is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "ToASCII failure gluing invariant"@en .
+
+idna:EventB-uts46-4-2-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. ToASCII applies the mapping step, which replaces a code point by the status in the mapping table. The produced value is a sequence of code points. Unicode and UAX #44 have no ontology in this repository, and https://hiltonroscoe.com/ns/gufo/idna#idna does not import them."@en ;
+    rdfs:label "ToASCII mapping step"@en .
+
+idna:EventB-uts46-4-2-nfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax15#. ToASCII normalizes the mapped string to Normalization Form C. That form is the cited annex, and the closure does not import it."@en ;
+    rdfs:label "ToASCII normalization step"@en .
+
+idna:EventB-uts46-4-2-break a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Shape; claim: order of the labels of one domain name. ToASCII breaks the string into labels at full stop. Those labels are present together as parts of the name. The shape is not a phase. hasLabel does not order them, and this machine does not order them either."@en ;
+    rdfs:label "ToASCII label break"@en .
+
+idna:EventB-uts46-4-2-length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToAscii; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. When VerifyDnsLength is true, ToASCII checks the domain-name and label lengths from the DNS specifications. RFC 1034 has no ontology here. The flag is an input the edition does not force on."@en ;
+    rdfs:label "ToASCII DNS length"@en .
+
+# --- to-unicode ---
+
+idna:EventB-tounicode-DomainName a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "context" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rodinComponent "IdnaToUnicode.buc" ;
+    ebcov:rodinElement "DomainName" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#Label. Carrier set of domain names for the Unicode result. A domain name is not a label. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "ToUnicode domain-name carrier"@en .
+
+idna:EventB-tounicode-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "IdnaToUnicode.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending unicodeForm. Machine state. carrier: none. pending and unicodeForm are not a gUFO class."@en ;
+    rdfs:label "ToUnicode phase"@en .
+
+idna:EventB-tounicode-produce a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "machine" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rodinComponent "ToUnicode.bum" ;
+    ebcov:rodinElement "toUnicode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈DomainName" ;
+    ebcov:guard "result∈DomainName" ;
+    ebcov:action "phase ≔ unicodeForm" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToUnicode; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Transition; claim: a converted Unicode name is produced and phase=unicodeForm. Clause uts46-4-3 always produces a converted Unicode string. source and result stay distinct. An error is signaled as well and does not replace the string. That signal is a separate row."@en ;
+    rdfs:label "ToUnicode produces the Unicode name"@en .
+
+idna:EventB-tounicode-produce-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rodinComponent "ToUnicode_flag.bum" ;
+    ebcov:rodinElement "toUnicode" ;
+    ebcov:refines "toUnicode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "source∈DomainName" ;
+    ebcov:guard "result∈DomainName" ;
+    ebcov:action "phase ≔ unicodeForm" ;
+    ebcov:action "produced ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToUnicode; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Transition; claim: a converted Unicode name is produced and phase=unicodeForm. The concrete production refines the abstract production and raises the flag."@en ;
+    rdfs:label "ToUnicode production, flag"@en .
+
+idna:EventB-tounicode-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ToUnicode_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToUnicode; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Transition; claim: a converted Unicode name is produced and phase=unicodeForm. phase = unicodeForm exactly when produced is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "ToUnicode gluing invariant"@en .
+
+idna:EventB-uts46-4-3-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToUnicode; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. ToUnicode applies the same code-point mapping as ToASCII. The produced value is a sequence of code points. Unicode and UAX #44 have no ontology in this repository."@en ;
+    rdfs:label "ToUnicode mapping step"@en .
+
+idna:EventB-uts46-4-3-nfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToUnicode; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax15#. ToUnicode normalizes to Normalization Form C. The closure does not import that annex."@en ;
+    rdfs:label "ToUnicode normalization step"@en .
+
+idna:EventB-uts46-4-3-break a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:DomainName ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToUnicode; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainName; class: Shape; claim: order of the labels of one domain name. ToUnicode breaks the string into labels at full stop. Those labels are present together. The shape is not a phase."@en ;
+    rdfs:label "ToUnicode label break"@en .
+
+idna:EventB-uts46-4-3-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#ToUnicode; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. ToUnicode always signals whether an error was recorded. The criteria read the mapping table and the character database. Those tables have no ontology here. The signal does not replace the Unicode string."@en ;
+    rdfs:label "ToUnicode error signal"@en .
+
+# --- Lookup. No machine. ---
+
+idna:EventB-rfc5891-5-local a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Lookup; carrier: none; class: Undetermined; claim: unresolved. The user string is in a local character set, and the conversion into Unicode, including any local mapping, is a local matter. The edition does not choose the mapping. The mapping draft named by the August 2010 RFCs has no ontology here."@en ;
+    rdfs:label "lookup local input"@en .
+
+idna:EventB-rfc5891-5-nfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Lookup; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax15#. The converted lookup string must be Unicode in Normalization Form C. The closure does not import that annex."@en ;
+    rdfs:label "lookup normalization form"@en .
+
+idna:EventB-rfc5891-5-maybe a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Lookup; carrier: none; class: Undetermined; claim: unresolved. When the input appears to be an A-label, lookup may convert it to a U-label and may instead only test that it is an A-label. The edition does not choose which."@en ;
+    rdfs:label "lookup optional A-label conversion"@en .
+
+idna:EventB-rfc5891-5-encode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#PunycodeConversion; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Conflict; claim: conflict 1. Clause rfc5891-5 converts the lookup-validated string to ACE form and adds the ACE prefix. That string is not called a U-label. idna:EventB-punycode-convert already carries this event, and its after-value is converted from a U-label. A second carrier for the putative string would sit beside ULabel. The passage is not a development."@en ;
+    rdfs:label "lookup ACE conversion"@en .
+
+idna:EventB-rfc5891-5-dns a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/idna#Lookup; carrier: none; class: Undetermined; claim: unresolved. DNS resolution of the A-label can succeed or fail. The edition does not choose which. The rejection tests in the lookup validation disable resolution; they are not a separate after-state and not a subject."@en ;
+    rdfs:label "lookup DNS result"@en .
+
+# --- Classifications that stay in OWL ---
+
+idna:EventB-rfc5890-1-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:Idna2008 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#Idna2008; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. IDNA2008 is the rule-set of the August 2010 protocol, one abstract individual, disjoint from UTS #46 processing and from Punycode. The publication that states it is not the language. Those axioms stay in ontology/idna.ttl."@en ;
+    rdfs:label "IDNA2008 language"@en .
+
+idna:EventB-rfc5890-2-3-1-ldh a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:LdhLabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#LdhLabel; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/idna#Label. An LDH label is ASCII letters, digits, and hyphen, and it does not begin or end with a hyphen. It is disjoint from a U-label. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "LDH label"@en .
+
+idna:EventB-rfc5890-2-3-1-reserved a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:RldhLabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#RldhLabel; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#NrLdhLabel. A reserved LDH label has hyphens in the third and fourth positions. A non-reserved LDH label does not. An XN-label is the reserved subset that begins with the ACE prefix. Those subclass and disjointness axioms stay in ontology/idna.ttl."@en ;
+    rdfs:label "reserved and non-reserved LDH labels"@en .
+
+idna:EventB-rfc5890-2-3-1-fake a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#FakeALabel. An A-label is an XN-label whose remainder is valid Punycode of a U-label. A fake A-label fails that test. The two classes stay disjoint in ontology/idna.ttl."@en ;
+    rdfs:label "A-label and fake A-label"@en .
+
+idna:EventB-rfc5890-2-3-1-case a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:ALabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabel; class: Classification; claim: functional lowercase form of an A-label. A valid A-label is produced in lowercase. That is true of the individual with no separate phase. The conversion event is idna:EventB-punycode-convert."@en ;
+    rdfs:label "A-label lowercase"@en .
+
+idna:EventB-rfc5890-2-3-1-length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:LdhLabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#LdhLabel; class: Classification; claim: cardinality 63 octets. An LDH label is at most 63 octets, and the Punycode portion of an XN-label is at most 59 ASCII characters. The bound is true of the label with no before and no after. ontology/idna.ttl records that the ceiling is not a cardinality axiom."@en ;
+    rdfs:label "LDH length"@en .
+
+idna:EventB-rfc5890-2-3-2-1-forms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.2.1" ;
+    ebcov:clauseNumber "rfc5891-4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:ULabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ULabel; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#NrLdhLabel https://hiltonroscoe.com/ns/gufo/idna#ALabel https://hiltonroscoe.com/ns/gufo/idna#ULabel. An IDNA-valid label is one of those three forms. A U-label contains at least one non-ASCII character. Clause rfc5891-4 repeats that a string which passes the registration tests is a U-label. The union and the disjointness stay in ontology/idna.ttl."@en ;
+    rdfs:label "IDNA-valid forms"@en .
+
+idna:EventB-rfc5890-2-3-2-1-symmetry a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.2.4" ;
+    ebcov:clauseNumber "rfc5890-2.3.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:ALabelEquivalence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ALabelEquivalence; class: Classification; claim: functional A-label match. A valid A-label and its U-label each convert to the other. Equivalence is that A-label comparison, case-insensitive, or exact identity of two U-labels. The relationship is true of the pair with no phase. The constraint individual stays in ontology/idna.ttl."@en ;
+    rdfs:label "A-label equivalence"@en .
+
+idna:EventB-rfc5890-2-3-2-1-nfc a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax15#. A U-label is in Normalization Form C, and the symmetry constraint requires the same form of an A-label. That form is the cited annex. The closure does not import it, and this ontology does not declare a normalization-form class."@en ;
+    rdfs:label "U-label normalization form"@en .
+
+idna:EventB-rfc5890-2-3-2-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:NrLdhLabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#NrLdhLabel; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/idna#LdhLabel. An NR-LDH label is an all-ASCII LDH label that is not an R-LDH label and not an A-label. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "NR-LDH label"@en .
+
+idna:EventB-rfc5890-2-3-2-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:InternationalizedLabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#InternationalizedLabel; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#NrLdhLabel https://hiltonroscoe.com/ns/gufo/idna#ALabel https://hiltonroscoe.com/ns/gufo/idna#ULabel. An internationalized label is one of those three, and an internationalized domain name contains at least one A-label or U-label. A domain name is not itself one label. An underscore label is outside the set. Those axioms stay in ontology/idna.ttl."@en ;
+    rdfs:label "internationalized label"@en .
+
+idna:EventB-rfc5890-2-3-2-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:AcePrefix ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#AcePrefix; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#acePrefix. The ACE prefix is the four characters that begin every A-label. The set has one individual. ASCII case does not add a second prefix. The enumeration stays in ontology/idna.ttl."@en ;
+    rdfs:label "ACE prefix"@en .
+
+idna:EventB-rfc5890-2-3-2-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-2.3.2.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:DomainNameSlot ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#DomainNameSlot; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#DomainName. A domain name slot is a protocol element designated to carry a name. The slot is not the name and not a label. An IDNA-aware slot is a designation of that slot, static or dynamic. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "domain name slot"@en .
+
+idna:EventB-rfc5891-4-2-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:PermittedCharacterConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#PermittedCharacterConstraint; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#permittedCharacterConstraint. The constraint rejects a label that contains a character whose derived value is disallowed or unassigned. It is one individual. Which code point has which value is idna:EventB-rfc5892-4. The constraint stays in ontology/idna.ttl."@en ;
+    rdfs:label "permitted character constraint"@en .
+
+idna:EventB-rfc5891-4-2-3-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.2.3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:HyphenRestriction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#HyphenRestriction; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#hyphenRestriction. The constraint rejects a label that begins or ends with a hyphen, and rejects hyphens in the third and fourth positions except on an A-label. That is true of the label with no before and no after. The constraint stays in ontology/idna.ttl."@en ;
+    rdfs:label "hyphen restriction"@en .
+
+idna:EventB-rfc5891-4-2-3-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.2.3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:LeadingCombiningMarkProhibition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#LeadingCombiningMarkProhibition; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#leadingCombiningMarkProhibition. The constraint rejects a label whose first character is a combining mark. The constraint individual stays in ontology/idna.ttl."@en ;
+    rdfs:label "leading combining mark prohibition"@en .
+
+idna:EventB-rfc5891-4-2-3-2-mark a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.2.3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. A combining mark is defined by the Unicode Standard, section 2.11. Unicode has no ontology in this repository. The prohibition individual does not name that character class."@en ;
+    rdfs:label "combining mark"@en .
+
+idna:EventB-rfc5892-categories a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5892-2" ;
+    ebcov:clauseNumber "rfc5892-2.1" ;
+    ebcov:clauseNumber "rfc5892-2.2" ;
+    ebcov:clauseNumber "rfc5892-2.3" ;
+    ebcov:clauseNumber "rfc5892-2.4" ;
+    ebcov:clauseNumber "rfc5892-2.5" ;
+    ebcov:clauseNumber "rfc5892-2.6" ;
+    ebcov:clauseNumber "rfc5892-2.7" ;
+    ebcov:clauseNumber "rfc5892-2.8" ;
+    ebcov:clauseNumber "rfc5892-2.9" ;
+    ebcov:clauseNumber "rfc5892-2.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:CalculationCategory ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#CalculationCategory; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#letterDigits https://hiltonroscoe.com/ns/gufo/idna#unstable https://hiltonroscoe.com/ns/gufo/idna#ignorableProperties https://hiltonroscoe.com/ns/gufo/idna#ignorableBlocks https://hiltonroscoe.com/ns/gufo/idna#ldhInput https://hiltonroscoe.com/ns/gufo/idna#exceptions https://hiltonroscoe.com/ns/gufo/idna#backwardCompatible https://hiltonroscoe.com/ns/gufo/idna#joinControl https://hiltonroscoe.com/ns/gufo/idna#oldHangulJamo https://hiltonroscoe.com/ns/gufo/idna#calculationUnassigned. The category names are a closed set. They are not the derived values. The enumeration stays in ontology/idna.ttl."@en ;
+    rdfs:label "calculation categories"@en .
+
+idna:EventB-rfc5892-category-rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5892-2" ;
+    ebcov:clauseNumber "rfc5892-2.1" ;
+    ebcov:clauseNumber "rfc5892-2.2" ;
+    ebcov:clauseNumber "rfc5892-2.3" ;
+    ebcov:clauseNumber "rfc5892-2.4" ;
+    ebcov:clauseNumber "rfc5892-2.5" ;
+    ebcov:clauseNumber "rfc5892-2.6" ;
+    ebcov:clauseNumber "rfc5892-2.7" ;
+    ebcov:clauseNumber "rfc5892-2.8" ;
+    ebcov:clauseNumber "rfc5892-2.9" ;
+    ebcov:clauseNumber "rfc5892-2.10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. Each category rule reads a Unicode property, a block, or an exception code point. Unicode has no ontology in this repository. Which code point falls in a category is not a carrier."@en ;
+    rdfs:label "category membership"@en .
+
+idna:EventB-rfc5892-3-values a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5892-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:DerivedPropertyValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#DerivedPropertyValue; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#pvalid https://hiltonroscoe.com/ns/gufo/idna#contextj https://hiltonroscoe.com/ns/gufo/idna#contexto https://hiltonroscoe.com/ns/gufo/idna#derivedDisallowed https://hiltonroscoe.com/ns/gufo/idna#derivedUnassigned. The five derived values are a closed set, disjoint from the calculation categories. The enumeration stays in ontology/idna.ttl."@en ;
+    rdfs:label "derived property values"@en .
+
+idna:EventB-rfc5892-3-algorithm a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5892-3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. The derived-value algorithm tests a code point against the categories in order and yields one of the five values. The code point and its Unicode properties have no ontology here. The five names stay the enumeration above."@en ;
+    rdfs:label "derived-value algorithm"@en .
+
+idna:EventB-rfc5893-2-direction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5893-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:RtlLabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#RtlLabel; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#LtrLabel. A right-to-left label and a left-to-right label are disjoint subclasses of a U-label. The first character's direction chooses which subclass applies. The subclass and disjointness axioms stay in ontology/idna.ttl. The machine does not reclassify either class."@en ;
+    rdfs:label "RTL and LTR labels"@en .
+
+idna:EventB-rfc5893-2-bidi a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5893-2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uax9#. The six bidi conditions read Bidi properties from the cited bidirectional algorithm. That annex is not imported. The closure does not declare a Bidi_Class code point."@en ;
+    rdfs:label "bidi conditions"@en .
+
+idna:EventB-rfc5893-2-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5893-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:ULabel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ULabel; class: Shape; claim: order of the characters of one label, first through last. The conditions talk about the first character and the end of the label. Those characters are present together. The shape is not a phase."@en ;
+    rdfs:label "bidi character order"@en .
+
+idna:EventB-rfc3492-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc3492-5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:Punycode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#Punycode; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. Punycode is the Bootstring instance whose parameter values IDNA fixes. It is an algorithm, not a label and not an adjective of a label. The encode and decode walks are separate rows. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "Punycode parameters"@en .
+
+idna:EventB-uts46-modes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-1-3-transition-considerations" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:ProcessingMode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#ProcessingMode; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#nontransitional https://hiltonroscoe.com/ns/gufo/idna#transitional. The two modes are a closed set. Nontransitional processing is the conforming mode. Transitional processing is deprecated. The set stays in ontology/idna.ttl."@en ;
+    rdfs:label "processing modes"@en .
+
+idna:EventB-uts46-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-2-unicode-idna-compatibility-processing" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:Uts46Processing ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#Uts46Processing; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#Idna2008. UTS #46 processing is a formal language that maps before validation, so it is not a subclass of IDNA2008. It does not rename an A-label or a U-label. Those axioms stay in ontology/idna.ttl."@en ;
+    rdfs:label "UTS #46 processing"@en .
+
+idna:EventB-uts46-2-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-2-unicode-idna-compatibility-processing" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. The compatibility mapping replaces characters, including case folding, so that a name meets the expected case behavior. The produced value is a sequence of code points. Unicode and the NFKC casefold property have no ontology here."@en ;
+    rdfs:label "compatibility mapping"@en .
+
+idna:EventB-uts46-2-registry a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-2-unicode-idna-compatibility-processing" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. How a registry bundles or blocks a deviation character, and how lookup software times a transition, is left to that registry. The edition does not choose one after-state. A full transition strategy is outside the clause."@en ;
+    rdfs:label "registry transition choice"@en .
+
+idna:EventB-uts46-3-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-3-1-std3-rules" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:Std3Rule ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#Std3Rule; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#std3Rule. The STD3 rule is the ASCII host-name restriction UTS #46 can apply. It is one individual, not a subclass of an LDH label. The class stays in ontology/idna.ttl."@en ;
+    rdfs:label "STD3 rule"@en .
+
+idna:EventB-uts46-4-1-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-1-1-usestd3asciirules" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:useStd3AsciiRules ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#useStd3AsciiRules; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/idna#ProcessingMode. UseSTD3ASCIIRules is a processing option, not a processing mode. When it is selected, the STD3 check is part of validity. The individual stays in ontology/idna.ttl. The check disables ToASCII through the clean guard; it is not a subject."@en ;
+    rdfs:label "UseSTD3ASCIIRules"@en .
+
+idna:EventB-uts46-4-1-1-extra a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-4-1-1-usestd3asciirules" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An implementation may allow further ASCII characters besides lowercase letters, digits, and hyphen-minus. The edition does not choose that extra set."@en ;
+    rdfs:label "extra ASCII characters"@en .
+
+idna:EventB-uts46-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-5-idna-mapping-table" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject idna:MappingStatus ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/idna#MappingStatus; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/idna#statusValid https://hiltonroscoe.com/ns/gufo/idna#statusIgnored https://hiltonroscoe.com/ns/gufo/idna#statusMapped https://hiltonroscoe.com/ns/gufo/idna#statusDeviation https://hiltonroscoe.com/ns/gufo/idna#statusDisallowed. The five statuses are a closed set, disjoint from the IDNA2008 derived values. The enumeration stays in ontology/idna.ttl."@en ;
+    rdfs:label "mapping statuses"@en .
+
+idna:EventB-uts46-5-rows a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-5-idna-mapping-table" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. The mapping table assigns each code point a status and, for some statuses, a replacement. UAX #44 has no ontology here. The status names stay the enumeration above."@en ;
+    rdfs:label "mapping table rows"@en .
+
+# --- No closure document. The procedure stops and lists both module IRIs. ---
+
+idna:EventB-rfc5890-4-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5890-4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: cardinality 63 octets and up to 252 characters. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries rfc5890-4.2. The clause states the DNS octet ceiling and that a U-label may be longer. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "U-label lengths"@en .
+
+idna:EventB-rfc5891-4-2-3-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.2.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries rfc5891-4.2.3.3. A contextual rule tests a code point against its neighbors. The character database has no ontology here. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "contextual rules"@en .
+
+idna:EventB-rfc5891-4-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5891-4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries rfc5891-4.3. Registries apply further restrictions, and the edition does not fix the set. A rejection disables insertion. It is not a second after-state of idna:EventB-registration-insert. The sentence is recorded against both document IRIs."@en ;
+    rdfs:label "registry restrictions"@en .
+
+idna:EventB-rfc5892-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc5892-4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries rfc5892-4. The code-point table illustrates the derived values for Unicode 5.2. Unicode has no ontology here. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "code-point table"@en .
+
+idna:EventB-rfc3492-6-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc3492-6.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries rfc3492-6.2. The decode procedure is a variable-length integer walk with bias adaptation over code points. Unicode has no ontology here. The U-label conversion is idna:EventB-punycode-convert. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "Punycode decode walk"@en .
+
+idna:EventB-rfc3492-6-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "rfc3492-6.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries rfc3492-6.3. The encode procedure inserts non-basic code points by the same bias adaptation. Unicode has no ontology here. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "Punycode encode walk"@en .
+
+idna:EventB-uts46-1-3-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-1-3-2-deviations" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-1-3-2-deviations. A deviation character is valid under nontransitional processing and mapped under transitional processing. The edition does not choose one handling as the only after-state of the character. The mode names are idna:EventB-uts46-modes. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "deviation characters"@en .
+
+idna:EventB-uts46-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-6-mapping-table-derivation" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-6-mapping-table-derivation. The derivation reads the Unicode 18.0.0 character database. UAX #44 has no ontology here. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "mapping-table derivation"@en .
+
+idna:EventB-uts46-step-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-step-1-define-a-base-mapping" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-step-1-define-a-base-mapping. The base mapping is a function on Unicode 18.0.0 code points. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "base mapping"@en .
+
+idna:EventB-uts46-step-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-step-2-specify-the-base-valid-set" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-step-2-specify-the-base-valid-set. The base valid set is a code-point set from the character database. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "base valid set"@en .
+
+idna:EventB-uts46-step-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-step-3-specify-the-base-exclusion-set" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-step-3-specify-the-base-exclusion-set. The base exclusion set is a code-point set from the character database. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "base exclusion set"@en .
+
+idna:EventB-uts46-step-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-step-4-specify-the-deviation-set" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-step-4-specify-the-deviation-set. The deviation set is a fixed list whose handling still depends on the deprecated transitional mode. The edition does not choose one handling. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "deviation set"@en .
+
+idna:EventB-uts46-step-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-step-5-specify-changes-for-backward-compatibility" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-step-5-specify-changes-for-backward-compatibility. The backward-compatibility changes are code-point exceptions. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "backward-compatibility changes"@en .
+
+idna:EventB-uts46-step-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-step-6-produce-the-initial-status-and-mapping-values" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-step-6-produce-the-initial-status-and-mapping-values. Initial statuses are computed from the earlier code-point sets. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "initial status values"@en .
+
+idna:EventB-uts46-step-7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-step-7-produce-the-final-status-and-mapping-values" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-step-7-produce-the-final-status-and-mapping-values. Final statuses adjust the initial table. The character database has no ontology here. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "final status values"@en .
+
+idna:EventB-uts46-9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "uts46-9-idna-derived-property" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported, no ontology IRI. No class in https://hiltonroscoe.com/ns/gufo/idna# or https://hiltonroscoe.com/ns/gufo/idna#idna carries uts46-9-idna-derived-property. Idna2008.txt lists derived values for Unicode 18.0.0 by replaying the RFC 5892 calculation. That file is a character table. The sentence is recorded against both document IRIs and is not a machine."@en ;
+    rdfs:label "Idna2008 derived property file"@en .
