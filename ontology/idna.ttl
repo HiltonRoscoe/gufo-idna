@@ -1,0 +1,469 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. The spine comment is the same list.
+# This module imports the spine only. It does not import UAX #15 or UAX #9.
+# T2: those modeled editions are not the editions the August 2010 RFCs cite.
+# No normalization-form class is declared. No Bidi_Class code point is declared.
+# UTS #46 processing is not a subclass of the IDNA2008 protocol.
+# Owner axiom that is false of UTS #46: IDNA2008 validates the label as
+# presented and does not map characters first. UTS #46 maps, ignores, or
+# deviates code points before validation. Same ontology, so not alignsWith.
+# A U-label is not a subclass of an LDH label. Owner axiom that is false:
+# every LDH character is ASCII. A U-label contains at least one non-ASCII
+# character. The classes are disjoint.
+# Lookup is not a subclass of registration. Owner axiom that is false:
+# registration applies registry restrictions and does not take an A-label
+# as its input form. Lookup resolves a name, accepts an A-label, and does
+# not apply those registry restrictions.
+<https://hiltonroscoe.com/ns/gufo/idna#idna> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/idna#> ;
+    dc:title "gUFO-IDNA labels, protocol, and compatibility processing"@en ;
+    rdfs:comment "Phase 2. Label kinds, the IDNA2008 protocol, Punycode, derived values, and UTS #46 processing."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Languages
+# ---------------------------------------------------------------------------
+
+idna:Idna2008 a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "IDNA2008"@en ;
+    skos:definition "The rule-set of the August 2010 IDNA protocol: label kinds, registration, lookup, and Punycode, without a mapping step."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The publication that states the rules is an object. The language is not that publication."@en ;
+    cov:clauseNumber "rfc5890-1.1" ;
+    owl:disjointWith idna:Uts46Processing , idna:Punycode .
+
+idna:idna2008 a idna:Idna2008 , gufo:AbstractIndividual ;
+    rdfs:label "the IDNA2008 protocol"@en ;
+    rdfs:comment "The one protocol individual defined by RFC 5890, RFC 5891, RFC 5892, and RFC 5893, using Punycode."@en .
+
+idna:Uts46Processing a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "UTS #46 processing"@en ;
+    skos:definition "The compatibility rule-set that maps a domain name and then validates it, so a client can handle both IDNA2003 and IDNA2008 labels."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a subclass of IDNA2008: the protocol axiom that the label is validated as presented, with no mapping step, is false of this processing."@en ;
+    cov:clauseNumber "uts46-2-unicode-idna-compatibility-processing" .
+
+idna:uts46Processing a idna:Uts46Processing , gufo:AbstractIndividual ;
+    rdfs:label "UTS #46 revision 36 processing"@en ;
+    rdfs:comment "Compatibility processing as stated by revision 36. Transitional handling of deviation characters is deprecated. Nontransitional processing is the conforming mode."@en .
+
+idna:Punycode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "Punycode"@en ;
+    skos:definition "The Bootstring encoding that turns a Unicode label into ASCII and back, using the parameter values IDNA fixes."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The bias adaptation and the encode and decode walks are recorded. They are not further classes. Punycode is an algorithm, not an adjective of a label."@en ;
+    cov:clauseNumber "rfc3492-5" .
+
+idna:punycode a idna:Punycode , gufo:AbstractIndividual ;
+    rdfs:label "Punycode for IDNA"@en ;
+    rdfs:comment "RFC 3492 with the parameter values that IDNA uses."@en .
+
+# ---------------------------------------------------------------------------
+# Labels
+# ---------------------------------------------------------------------------
+
+idna:Label a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "label"@en ;
+    skos:definition "One component of a domain name, as IDNA considers it. A whole domain name is not a label."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a URI and not a normalization form."@en ;
+    owl:disjointWith idna:DomainName .
+
+idna:LdhLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:Label ;
+    rdfs:label "LDH label"@en ;
+    skos:definition "An ASCII label of letters, digits, and hyphen that does not begin or end with a hyphen."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The 63-octet ceiling is a numeric limit and is not a cardinality axiom. Every character is ASCII. That axiom is false of a U-label."@en ;
+    cov:clauseNumber "rfc5890-2.3.1" ;
+    owl:disjointWith idna:ULabel .
+
+idna:RldhLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:LdhLabel ;
+    rdfs:label "reserved LDH label"@en ;
+    skos:definition "An LDH label whose third and fourth characters are hyphens."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Only the A-label subset is valid for IDNA use."@en ;
+    cov:clauseNumber "rfc5890-2.3.1" ;
+    owl:disjointWith idna:NrLdhLabel .
+
+idna:NrLdhLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:LdhLabel ;
+    rdfs:label "non-reserved LDH label"@en ;
+    skos:definition "An LDH label that does not have hyphens in the third and fourth positions, and is not an A-label."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.2" .
+
+idna:XnLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:RldhLabel ;
+    rdfs:label "XN-label"@en ;
+    skos:definition "A reserved LDH label that begins with the ACE prefix."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The prefix match ignores ASCII case. A valid A-label is the subset whose remainder is Punycode of a U-label."@en ;
+    cov:clauseNumber "rfc5890-2.3.1" .
+
+idna:ALabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:XnLabel ;
+    rdfs:label "A-label"@en ;
+    skos:definition "An XN-label whose remainder is Punycode that decodes to a U-label, and that meets the other IDNA validity rules."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Produced in lowercase. A string that only looks like an A-label is a fake A-label, not this class."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.1" ;
+    owl:disjointWith idna:FakeALabel .
+
+idna:FakeALabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:XnLabel ;
+    rdfs:label "fake A-label"@en ;
+    skos:definition "An XN-label that fails Punycode, the symmetry check, or another IDNA validity rule."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not an internationalized label."@en ;
+    cov:clauseNumber "rfc5890-2.3.1" .
+
+idna:ULabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:Label ;
+    rdfs:label "U-label"@en ;
+    skos:definition "An IDNA-valid label of Unicode characters in Normalization Form C that contains at least one non-ASCII character and meets the permitted-character, context, and bidi constraints that apply to it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Normalization Form C is the cited UAX #15, not a class of this ontology. The ASCII restriction on an LDH label is false of this class, so it is not a subclass of LDH label."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.1" .
+
+idna:InternationalizedLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:Label ;
+    rdfs:label "internationalized label"@en ;
+    skos:definition "A single label of an internationalized domain name: an NR-LDH label, an A-label, or a U-label."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The same set is the set of IDNA-valid labels. An underscore label used by service location is not in this set."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.3" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( idna:NrLdhLabel idna:ALabel idna:ULabel )
+    ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( idna:NrLdhLabel idna:ALabel idna:ULabel ) .
+
+idna:RtlLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:ULabel ;
+    rdfs:label "right-to-left label"@en ;
+    skos:definition "A U-label whose direction is right to left and that satisfies the bidi rule for that direction."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Every parent axiom of a U-label still holds. The character-class conditions are recorded: they read Bidi_Class from the cited UAX #9, which is not imported."@en ;
+    cov:clauseNumber "rfc5893-2" ;
+    owl:disjointWith idna:LtrLabel .
+
+idna:LtrLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:ULabel ;
+    rdfs:label "left-to-right label"@en ;
+    skos:definition "A U-label whose direction is left to right and that satisfies the bidi rule for that direction."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. An LTR label is not inferred to be an RTL label."@en ;
+    cov:clauseNumber "rfc5893-2" .
+
+idna:DomainName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "domain name"@en ;
+    skos:definition "A sequence of labels. It is not itself one label."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+idna:InternationalizedDomainName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:DomainName ;
+    rdfs:label "internationalized domain name"@en ;
+    skos:definition "A domain name that contains at least one A-label or U-label and whose other labels are NR-LDH labels, A-labels, or U-labels."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Registry restrictions may forbid some of these names at registration time. Those restrictions are not part of this class."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.3" ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty idna:hasLabel ;
+        owl:someValuesFrom [
+            a owl:Class ;
+            owl:unionOf ( idna:ALabel idna:ULabel )
+        ]
+    ] .
+
+idna:hasLabel a owl:ObjectProperty ;
+    rdfs:label "has label"@en ;
+    skos:definition "Relates a domain name to one of its labels."@en ;
+    rdfs:domain idna:DomainName ;
+    rdfs:range idna:InternationalizedLabel .
+
+idna:DomainNameSlot a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "domain name slot"@en ;
+    skos:definition "A protocol element, argument, or result designated to carry a domain name."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The slot is not the name it carries."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.6" ;
+    owl:disjointWith idna:DomainName , idna:Label .
+
+idna:AcePrefix a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "ACE prefix"@en ;
+    skos:definition "The ASCII prefix that begins every A-label."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The set is closed: one prefix."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.5" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( idna:acePrefix )
+    ] .
+
+idna:acePrefix a idna:AcePrefix , gufo:AbstractIndividual ;
+    rdfs:label "xn--"@en ;
+    rdfs:comment "The four characters that mark an A-label. ASCII case does not distinguish another prefix."@en .
+
+# ---------------------------------------------------------------------------
+# Derived property and UTS #46 status
+# ---------------------------------------------------------------------------
+
+idna:CalculationCategory a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "calculation category"@en ;
+    skos:definition "An input category used to calculate an IDNA derived-property value. It is not itself that value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Which code points fall in a category is recorded. The category names are a closed set. The input called unassigned is not the derived value called unassigned."@en ;
+    cov:clauseNumber "rfc5892-2" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            idna:letterDigits idna:unstable idna:ignorableProperties idna:ignorableBlocks
+            idna:ldhInput idna:exceptions idna:backwardCompatible idna:joinControl
+            idna:oldHangulJamo idna:calculationUnassigned
+        )
+    ] .
+
+idna:letterDigits a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "LetterDigits"@en ;
+    cov:clauseNumber "rfc5892-2.1" .
+idna:unstable a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "Unstable"@en ;
+    cov:clauseNumber "rfc5892-2.2" .
+idna:ignorableProperties a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "IgnorableProperties"@en ;
+    cov:clauseNumber "rfc5892-2.3" .
+idna:ignorableBlocks a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "IgnorableBlocks"@en ;
+    cov:clauseNumber "rfc5892-2.4" .
+idna:ldhInput a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "LDH"@en ;
+    rdfs:comment "The calculation input for LDH characters. Not an LDH label."@en ;
+    cov:clauseNumber "rfc5892-2.5" .
+idna:exceptions a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "Exceptions"@en ;
+    cov:clauseNumber "rfc5892-2.6" .
+idna:backwardCompatible a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "BackwardCompatible"@en ;
+    cov:clauseNumber "rfc5892-2.7" .
+idna:joinControl a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "JoinControl"@en ;
+    cov:clauseNumber "rfc5892-2.8" .
+idna:oldHangulJamo a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "OldHangulJamo"@en ;
+    cov:clauseNumber "rfc5892-2.9" .
+idna:calculationUnassigned a idna:CalculationCategory , gufo:AbstractIndividual ;
+    rdfs:label "Unassigned input"@en ;
+    rdfs:comment "A code point that the cited Unicode version has not assigned. Not the derived value UNASSIGNED."@en ;
+    cov:clauseNumber "rfc5892-2.10" .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        idna:letterDigits idna:unstable idna:ignorableProperties idna:ignorableBlocks
+        idna:ldhInput idna:exceptions idna:backwardCompatible idna:joinControl
+        idna:oldHangulJamo idna:calculationUnassigned
+    ) .
+
+idna:DerivedPropertyValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "derived property value"@en ;
+    skos:definition "One of the five results of the IDNA derived-property calculation."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The set is closed. Assigning a code point to a value reads the Unicode 5.2 tables and is recorded, not enumerated here."@en ;
+    cov:clauseNumber "rfc5892-3" ;
+    owl:disjointWith idna:CalculationCategory ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( idna:pvalid idna:contextj idna:contexto idna:derivedDisallowed idna:derivedUnassigned )
+    ] .
+
+idna:pvalid a idna:DerivedPropertyValue , gufo:AbstractIndividual ;
+    rdfs:label "PVALID"@en .
+idna:contextj a idna:DerivedPropertyValue , gufo:AbstractIndividual ;
+    rdfs:label "CONTEXTJ"@en .
+idna:contexto a idna:DerivedPropertyValue , gufo:AbstractIndividual ;
+    rdfs:label "CONTEXTO"@en .
+idna:derivedDisallowed a idna:DerivedPropertyValue , gufo:AbstractIndividual ;
+    rdfs:label "DISALLOWED"@en .
+idna:derivedUnassigned a idna:DerivedPropertyValue , gufo:AbstractIndividual ;
+    rdfs:label "UNASSIGNED"@en ;
+    rdfs:comment "The derived value. Not the calculation input of the same ordinary name."@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( idna:pvalid idna:contextj idna:contexto idna:derivedDisallowed idna:derivedUnassigned ) .
+
+idna:MappingStatus a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "mapping status"@en ;
+    skos:definition "The status UTS #46 gives a code point in the mapping table: valid, ignored, mapped, deviation, or disallowed."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The set is closed. Which code point has which status is recorded. A deviation status does not by itself choose transitional or nontransitional handling."@en ;
+    cov:clauseNumber "uts46-5-idna-mapping-table" ;
+    owl:disjointWith idna:DerivedPropertyValue ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( idna:statusValid idna:statusIgnored idna:statusMapped idna:statusDeviation idna:statusDisallowed )
+    ] .
+
+idna:statusValid a idna:MappingStatus , gufo:AbstractIndividual ;
+    rdfs:label "valid"@en .
+idna:statusIgnored a idna:MappingStatus , gufo:AbstractIndividual ;
+    rdfs:label "ignored"@en .
+idna:statusMapped a idna:MappingStatus , gufo:AbstractIndividual ;
+    rdfs:label "mapped"@en .
+idna:statusDeviation a idna:MappingStatus , gufo:AbstractIndividual ;
+    rdfs:label "deviation"@en .
+idna:statusDisallowed a idna:MappingStatus , gufo:AbstractIndividual ;
+    rdfs:label "disallowed"@en ;
+    rdfs:comment "A UTS #46 status. Not the IDNA2008 derived value DISALLOWED."@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( idna:statusValid idna:statusIgnored idna:statusMapped idna:statusDeviation idna:statusDisallowed ) .
+
+idna:ProcessingMode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "processing mode"@en ;
+    skos:definition "A mode of UTS #46 processing. Nontransitional processing is the conforming mode. Transitional processing is deprecated."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The set is closed. How a deviation character is rewritten depends on the mode and is recorded, not a third class."@en ;
+    cov:clauseNumber "uts46-1-3-transition-considerations" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( idna:nontransitional idna:transitional )
+    ] .
+
+idna:nontransitional a idna:ProcessingMode , gufo:AbstractIndividual ;
+    rdfs:label "nontransitional processing"@en ;
+    rdfs:comment "The conforming mode. Deviation characters are valid rather than mapped."@en .
+idna:transitional a idna:ProcessingMode , gufo:AbstractIndividual ;
+    rdfs:label "transitional processing"@en ;
+    rdfs:comment "Deprecated. Deviation characters are mapped. The edition says the transition is complete."@en .
+
+[] a owl:AllDifferent ;
+    owl:members ( idna:nontransitional idna:transitional ) .
+
+# ---------------------------------------------------------------------------
+# Constraints
+# ---------------------------------------------------------------------------
+
+idna:IdnaConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "IDNA constraint"@en ;
+    skos:definition "A rule of IDNA2008 or of UTS #46. The same rule applies to every label it governs."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+idna:HyphenRestriction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:IdnaConstraint ;
+    rdfs:label "hyphen restriction"@en ;
+    skos:definition "A rule that rejects a label which begins or ends with a hyphen, and rejects hyphens in the third and fourth positions except on an A-label."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "rfc5891-4.2.3.1" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( idna:hyphenRestriction ) ] .
+
+idna:hyphenRestriction a idna:HyphenRestriction , gufo:AbstractIndividual ;
+    rdfs:label "the hyphen restriction"@en .
+
+idna:LeadingCombiningMarkProhibition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:IdnaConstraint ;
+    rdfs:label "leading combining mark prohibition"@en ;
+    skos:definition "A rule that rejects a label whose first character is a combining mark."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "rfc5891-4.2.3.2" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( idna:leadingCombiningMarkProhibition ) ] .
+
+idna:leadingCombiningMarkProhibition a idna:LeadingCombiningMarkProhibition , gufo:AbstractIndividual ;
+    rdfs:label "the leading combining mark prohibition"@en .
+
+idna:PermittedCharacterConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:IdnaConstraint ;
+    rdfs:label "permitted character constraint"@en ;
+    skos:definition "A rule that rejects a label containing a character whose derived value is disallowed or unassigned."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Contextual values remain subject to the contextual rules, which are recorded."@en ;
+    cov:clauseNumber "rfc5891-4.2.2" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( idna:permittedCharacterConstraint ) ] .
+
+idna:permittedCharacterConstraint a idna:PermittedCharacterConstraint , gufo:AbstractIndividual ;
+    rdfs:label "the permitted character constraint"@en .
+
+idna:ALabelEquivalence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:IdnaConstraint ;
+    rdfs:label "A-label equivalence"@en ;
+    skos:definition "A rule that treats two labels as equivalent when their A-label forms match under DNS case-insensitive comparison."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. U-labels are equivalent when they are the same string, because each U-label has one A-label. The character-by-character comparison is not a separate class."@en ;
+    cov:clauseNumber "rfc5890-2.3.2.4" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( idna:aLabelEquivalence ) ] .
+
+idna:aLabelEquivalence a idna:ALabelEquivalence , gufo:AbstractIndividual ;
+    rdfs:label "the A-label equivalence rule"@en .
+
+idna:Std3Rule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf idna:IdnaConstraint ;
+    rdfs:label "STD3 rule"@en ;
+    skos:definition "An ASCII host-name restriction from STD3 that UTS #46 can apply when UseSTD3ASCIIRules is selected."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. IDNA2008 LDH syntax is a different rule. This class is the UTS #46 option, not a subclass of LDH label."@en ;
+    cov:clauseNumber "uts46-3-1-std3-rules" ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( idna:std3Rule ) ] .
+
+idna:std3Rule a idna:Std3Rule , gufo:AbstractIndividual ;
+    rdfs:label "the STD3 ASCII rule"@en .
+
+idna:ProcessingOption a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "processing option"@en ;
+    skos:definition "A switch that changes which extra checks UTS #46 applies. It is not itself a processing mode."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    owl:disjointWith idna:ProcessingMode .
+
+idna:useStd3AsciiRules a idna:ProcessingOption , gufo:AbstractIndividual ;
+    rdfs:label "UseSTD3ASCIIRules"@en ;
+    rdfs:comment "When selected, the STD3 ASCII rule is applied. When not selected, that extra check is not applied."@en ;
+    cov:clauseNumber "uts46-4-1-1-usestd3asciirules" .
+
+# ---------------------------------------------------------------------------
+# Events
+# ---------------------------------------------------------------------------
+
+idna:Registration a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "registration"@en ;
+    skos:definition "An event in which a registry checks a putative Unicode label under the IDNA2008 registration requirements and, when it passes, stores the A-label."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Registry restrictions apply here and do not apply at lookup. The input is not an A-label presented for resolution."@en ;
+    cov:clauseNumber "rfc5891-4" ;
+    owl:disjointWith idna:Lookup , idna:ToAscii , idna:ToUnicode .
+
+idna:Lookup a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "lookup"@en ;
+    skos:definition "An event in which an application resolves a domain name, accepting either a Unicode label or an A-label, without applying registry restrictions."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Not a subclass of registration: registry restrictions and the registration input form are false of lookup."@en ;
+    cov:clauseNumber "rfc5891-5" .
+
+idna:PunycodeConversion a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "Punycode conversion"@en ;
+    skos:definition "An event in which a U-label is encoded to an A-label, or an A-label is decoded to a U-label."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The bias-adaptation steps inside the algorithm are recorded. They are not further event classes."@en ;
+    cov:clauseNumber "rfc5891-4.4" ;
+    owl:disjointWith idna:Registration .
+
+idna:ToAscii a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "ToASCII"@en ;
+    skos:definition "An event in which UTS #46 maps a domain name and produces an ASCII form for lookup or registration."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Mapping happens before validation, which is why this is not an IDNA2008 registration."@en ;
+    cov:clauseNumber "uts46-4-2-toascii" ;
+    owl:disjointWith idna:ToUnicode .
+
+idna:ToUnicode a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "ToUnicode"@en ;
+    skos:definition "An event in which UTS #46 maps a domain name and produces a Unicode form for display."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Display order is not a separate class."@en ;
+    cov:clauseNumber "uts46-4-3-tounicode" .
+
+# The publications define the languages. The publication individuals are in the spine A-box.
+idna:rfc5890 markup:defines idna:idna2008 .
+idna:uts46 markup:defines idna:uts46Processing .
+idna:rfc3492 markup:defines idna:punycode .

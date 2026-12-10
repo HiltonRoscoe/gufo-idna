@@ -1,0 +1,133 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/idna#coverage> a owl:Ontology ;
+    dc:title "gUFO-IDNA clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+idna:Coverage-rfc5890-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-1.1" ; cov:status "encoded" ; cov:addressedBy idna:Idna2008 .
+idna:Coverage-rfc5890-2-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-2.3.1" ; cov:status "encoded" ; cov:addressedBy idna:LdhLabel .
+idna:Coverage-rfc5890-2-3-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-2.3.2.1" ; cov:status "encoded" ; cov:addressedBy idna:ULabel .
+idna:Coverage-rfc5890-2-3-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-2.3.2.2" ; cov:status "encoded" ; cov:addressedBy idna:NrLdhLabel .
+idna:Coverage-rfc5890-2-3-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-2.3.2.3" ; cov:status "encoded" ; cov:addressedBy idna:InternationalizedLabel .
+idna:Coverage-rfc5890-2-3-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-2.3.2.4" ; cov:status "encoded" ; cov:addressedBy idna:ALabelEquivalence .
+idna:Coverage-rfc5890-2-3-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-2.3.2.5" ; cov:status "encoded" ; cov:addressedBy idna:AcePrefix .
+idna:Coverage-rfc5890-2-3-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-2.3.2.6" ; cov:status "encoded" ; cov:addressedBy idna:DomainNameSlot .
+idna:Coverage-rfc5890-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5890-4.2" ; cov:status "not-applicable" .
+
+idna:Coverage-rfc5891-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-4" ; cov:status "encoded" ; cov:addressedBy idna:Registration .
+idna:Coverage-rfc5891-4-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-4.2.2" ; cov:status "encoded" ; cov:addressedBy idna:PermittedCharacterConstraint .
+idna:Coverage-rfc5891-4-2-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-4.2.3.1" ; cov:status "encoded" ; cov:addressedBy idna:HyphenRestriction .
+idna:Coverage-rfc5891-4-2-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-4.2.3.2" ; cov:status "encoded" ; cov:addressedBy idna:LeadingCombiningMarkProhibition .
+idna:Coverage-rfc5891-4-2-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-4.2.3.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each contextual rule tests a code point against neighboring characters, using the Unicode character database for the cited Unicode 5.2 repertoire. OWL 2 DL cannot state that neighborhood test."@en .
+idna:Coverage-rfc5891-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-4.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The protocol requires registries to apply further restrictions and does not fix the set. No closed class is forced by the text."@en .
+idna:Coverage-rfc5891-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-4.4" ; cov:status "encoded" ; cov:addressedBy idna:PunycodeConversion .
+idna:Coverage-rfc5891-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5891-5" ; cov:status "encoded" ; cov:addressedBy idna:Lookup .
+
+idna:Coverage-rfc5892-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2" ; cov:status "encoded" ; cov:addressedBy idna:CalculationCategory .
+idna:Coverage-rfc5892-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.1" ; cov:status "encoded" ; cov:addressedBy idna:letterDigits .
+idna:Coverage-rfc5892-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.2" ; cov:status "encoded" ; cov:addressedBy idna:unstable .
+idna:Coverage-rfc5892-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.3" ; cov:status "encoded" ; cov:addressedBy idna:ignorableProperties .
+idna:Coverage-rfc5892-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.4" ; cov:status "encoded" ; cov:addressedBy idna:ignorableBlocks .
+idna:Coverage-rfc5892-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.5" ; cov:status "encoded" ; cov:addressedBy idna:ldhInput .
+idna:Coverage-rfc5892-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.6" ; cov:status "encoded" ; cov:addressedBy idna:exceptions .
+idna:Coverage-rfc5892-2-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.7" ; cov:status "encoded" ; cov:addressedBy idna:backwardCompatible .
+idna:Coverage-rfc5892-2-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.8" ; cov:status "encoded" ; cov:addressedBy idna:joinControl .
+idna:Coverage-rfc5892-2-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.9" ; cov:status "encoded" ; cov:addressedBy idna:oldHangulJamo .
+idna:Coverage-rfc5892-2-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-2.10" ; cov:status "encoded" ; cov:addressedBy idna:calculationUnassigned .
+idna:Coverage-rfc5892-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-3" ; cov:status "encoded" ; cov:addressedBy idna:DerivedPropertyValue .
+idna:Coverage-rfc5892-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5892-4" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The code-point table assigns every Unicode 5.2 scalar a derived value. That assignment reads the character database, and OWL 2 DL cannot enumerate it."@en .
+
+idna:Coverage-rfc5893-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc5893-2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bidi conditions read Bidi_Class from the September 2009 citation of UAX #9. That edition is not the modeled revision 52, so the character classes are not imported, and OWL 2 DL cannot state the directional scan."@en .
+
+idna:Coverage-rfc3492-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc3492-5" ; cov:status "encoded" ; cov:addressedBy idna:Punycode .
+idna:Coverage-rfc3492-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc3492-6.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The decode procedure is a variable-length integer walk with bias adaptation. OWL 2 DL cannot state that character-by-character procedure."@en .
+idna:Coverage-rfc3492-6-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "rfc3492-6.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The encode procedure inserts non-basic code points by the same bias adaptation. OWL 2 DL cannot state that walk."@en .
+
+idna:Coverage-uts46-1-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-1-3-transition-considerations" ; cov:status "encoded" ; cov:addressedBy idna:ProcessingMode .
+idna:Coverage-uts46-1-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-1-3-2-deviations" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A deviation character is valid under nontransitional processing and mapped under deprecated transitional processing. That state-dependent outcome is not one class."@en .
+idna:Coverage-uts46-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-2-unicode-idna-compatibility-processing" ; cov:status "encoded" ; cov:addressedBy idna:Uts46Processing .
+idna:Coverage-uts46-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-3-1-std3-rules" ; cov:status "encoded" ; cov:addressedBy idna:Std3Rule .
+idna:Coverage-uts46-4-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-4-1-1-usestd3asciirules" ; cov:status "encoded" ; cov:addressedBy idna:useStd3AsciiRules .
+idna:Coverage-uts46-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-4-2-toascii" ; cov:status "encoded" ; cov:addressedBy idna:ToAscii .
+idna:Coverage-uts46-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-4-3-tounicode" ; cov:status "encoded" ; cov:addressedBy idna:ToUnicode .
+idna:Coverage-uts46-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-5-idna-mapping-table" ; cov:status "encoded" ; cov:addressedBy idna:MappingStatus .
+idna:Coverage-uts46-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-6-mapping-table-derivation" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The derivation reads the Unicode 18.0.0 character database, including NFKC_Casefold. UAX #44 has no ontology here, and OWL 2 DL cannot state that table walk."@en .
+idna:Coverage-uts46-step-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-step-1-define-a-base-mapping" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The base mapping is a code-point function over the Unicode 18.0.0 character database. OWL 2 DL cannot state that function."@en .
+idna:Coverage-uts46-step-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-step-2-specify-the-base-valid-set" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The base valid set is a code-point set computed from the Unicode 18.0.0 character database. OWL 2 DL cannot enumerate it."@en .
+idna:Coverage-uts46-step-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-step-3-specify-the-base-exclusion-set" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The base exclusion set is a code-point set computed from the Unicode 18.0.0 character database. OWL 2 DL cannot enumerate it."@en .
+idna:Coverage-uts46-step-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-step-4-specify-the-deviation-set" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The deviation set is a fixed list of characters whose handling still depends on the deprecated transitional mode. OWL 2 DL does not state that mode switch as a class."@en .
+idna:Coverage-uts46-step-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-step-5-specify-changes-for-backward-compatibility" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The backward-compatibility changes are code-point exceptions against IDNA2003. OWL 2 DL cannot state that exception list."@en .
+idna:Coverage-uts46-step-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-step-6-produce-the-initial-status-and-mapping-values" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Initial status values are computed by combining the earlier code-point sets. OWL 2 DL cannot state that combination over the character database."@en .
+idna:Coverage-uts46-step-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-step-7-produce-the-final-status-and-mapping-values" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Final status values adjust the initial table, including the deprecation of transitional processing. OWL 2 DL cannot state that table adjustment."@en .
+idna:Coverage-uts46-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "uts46-9-idna-derived-property" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Idna2008.txt data file lists derived values for Unicode 18.0.0 by replaying the RFC 5892 calculation. That file is a character table, and OWL 2 DL cannot enumerate it."@en .

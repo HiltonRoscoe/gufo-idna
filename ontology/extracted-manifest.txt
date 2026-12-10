@@ -1,0 +1,540 @@
+FILE references/rfc3492.txt
+SECTIONS
+1		Introduction
+1.1	1	Features
+1.2	1	Interaction of protocol parts
+2		Terminology
+3		Bootstring description
+3.1	3	Basic code point segregation
+3.2	3	Insertion unsort coding
+3.3	3	Generalized variable-length integers
+3.4	3	Bias adaptation
+4		Bootstring parameters
+5		Parameter values for Punycode
+6		Bootstring algorithms
+6.1	6	Bias adaptation function
+6.2	6	Decoding procedure
+6.3	6	Encoding procedure
+6.4	6	Overflow handling
+7		Punycode examples
+7.1	7	Sample strings
+7.2	7	Decoding traces
+7.3	7	Encoding traces
+8		Security Considerations
+9		References
+9.1	9	Normative References
+9.2	9	Informative References
+PRODUCTIONS
+PROVISIONS
+2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14, RFC 2119 [RFC2119].
+5	MUST	A decoder MUST recognize the letters in both uppercase and lowercase forms (including mixtures of both forms).
+5	SHOULD	An encoder SHOULD output only uppercase forms or only lowercase forms, unless it uses mixed- case annotation (see appendix A).
+FILE references/rfc5890.txt
+SECTIONS
+1		Introduction
+1.1	1	IDNA2008
+1.1.1	1.1	Audiences
+1.1.2	1.1	Normative Language
+1.2	1	Road Map of IDNA2008 Documents
+2		Definitions and Terminology
+2.1	2	Characters and Character Sets
+2.2	2	DNS-Related Terminology
+2.3	2	Terminology Specific to IDNA
+2.3.1	2.3	LDH Label
+2.3.2	2.3	Terms for IDN Label Codings
+2.3.2.1	2.3.2	IDNA-valid strings, A-label, and U-label
+2.3.2.2	2.3.2	NR-LDH Label
+2.3.2.3	2.3.2	Internationalized Domain Name and Internationalized Label
+2.3.2.4	2.3.2	Label Equivalence
+2.3.2.5	2.3.2	ACE Prefix
+2.3.2.6	2.3.2	Domain Name Slot
+2.3.3	2.3	Order of Characters in Labels
+2.3.4	2.3	Punycode is an Algorithm, Not a Name or Adjective
+3		IANA Considerations
+4		Security Considerations
+4.1	4	General Issues
+4.2	4	U-label Lengths
+4.3	4	Local Character Set Issues
+4.4	4	Visually Similar Characters
+4.5	4	IDNA Lookup, Registration, and the Base DNS Specifications
+4.6	4	Legacy IDN Label Strings
+4.7	4	Security Differences from IDNA2003
+4.8	4	Summary
+5		Acknowledgments
+6		References
+6.1	6	Normative References
+6.2	6	Informative References
+PRODUCTIONS
+PROVISIONS
+1.1.2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC2119].
+2.3.1	MUST NOT	To allow for future use of mechanisms similar to IDNA, those labels MUST NOT be processed as Klensin Standards Track [Page 8] RFC 5890 IDNA Definitions August 2010 ordinary LDH labels by IDNA-conforming programs and SHOULD NOT be mixed with IDNA labels in the same zone.
+2.3.2.1	MUST	These strings MUST contain only characters specified elsewhere in this document series, and only in the contexts indicated as appropriate.
+FILE references/rfc5891.txt
+SECTIONS
+1		Introduction
+2		Terminology
+3		Requirements and Applicability
+3.1	3	Requirements
+3.2	3	Applicability
+3.2.1	3.2	DNS Resource Records
+3.2.2	3.2	Non-Domain-Name Data Types Stored in the DNS
+4		Registration Protocol
+4.1	4	Input to IDNA Registration
+4.2	4	Permitted Character and Label Validation
+4.2.1	4.2	Input Format
+4.2.2	4.2	Rejection of Characters That Are Not Permitted
+4.2.3	4.2	Label Validation
+4.2.3.1	4.2.3	Hyphen Restrictions
+4.2.3.2	4.2.3	Leading Combining Marks
+4.2.3.3	4.2.3	Contextual Rules
+4.2.3.4	4.2.3	Labels Containing Characters Written Right to Left
+4.2.4	4.2	Registration Validation Requirements
+4.3	4	Registry Restrictions
+4.4	4	Punycode Conversion
+4.5	4	Insertion in the Zone
+5		Domain Name Lookup Protocol
+5.1	5	Label String Input
+5.2	5	Conversion to Unicode
+5.3	5	A-label Input
+5.4	5	Validation and Character List Testing
+5.5	5	Punycode Conversion
+5.6	5	DNS Name Resolution
+6		Security Considerations
+7		IANA Considerations
+8		Contributors
+9		Acknowledgments
+10		References
+10.1	10	Normative References
+10.2	10	Informative References
+PRODUCTIONS
+PROVISIONS
+2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14, RFC 2119 [RFC2119].
+3.1	MUST	Whenever a domain name is put into a domain name slot that is not IDNA-aware (see Section 2.3.2.6 of the Definitions document [RFC5890]), it MUST contain only ASCII characters (i.e., its labels must be either A-labels or NR-LDH labels), unless the DNS application is not subject to historical recommendations for "hostname"-style names (see RFC 1034 [RFC1034] and Section 3.2.1).
+3.1	MUST	Labels MUST be compared using equivalent forms: either both A-label forms or both U-label forms.
+3.1	MUST	A pair of A-labels MUST be compared as case-insensitive ASCII (as with all comparisons of ASCII DNS labels).
+3.1	MUST	U-labels MUST be compared as-is, without case folding or other intermediate steps.
+3.1	SHOULD	In many cases, not limited to comparison, validation may be important for other reasons and SHOULD be performed.
+3.1	MUST	Labels being registered MUST conform to the requirements of Section 4.
+3.1	MUST	Labels being looked up and the lookup process MUST conform to the requirements of Section 5.
+3.2	MUST	IDNs occupying domain name slots in those older protocols MUST be in A-label form until and unless those protocols and their implementations are explicitly upgraded to be aware of IDNs and to accept the U-label form.
+3.2	MUST	IDNs actually appearing in DNS queries or responses MUST be A-labels.
+3.2	MAY	Klensin Standards Track [Page 5] RFC 5891 IDNA2008 Protocol August 2010 IDNA-aware protocols and implementations MAY accept U-labels, A-labels, or both as those particular protocols specify.
+4.1	MUST	By the time a string enters the IDNA registration process as described in this specification, it MUST be in Unicode and in Normalization Form C (NFC [Unicode-UAX15]).
+4.1	MUST	Entities responsible for zone files ("registries") MUST accept only the exact string for which registration is requested, free of any mappings or local adjustments.
+4.1	MAY	They MAY accept that input in any of three forms: 1.
+4.1	RECOMMENDED	The first two of these forms are RECOMMENDED because the use of A-labels avoids any possibility of ambiguity.
+4.2.1	MUST	If both the U-label and A-label forms are available, the registry MUST ensure that the A-label form is in lowercase, perform a conversion to a U-label, perform the steps and tests described below on that U-label, and then verify that the A-label produced by the step in Section 4.4 matches the one provided as input.
+4.2.1	MUST	In addition, the U-label that was provided as input and the one obtained by conversion of the A-label MUST match exactly.
+4.2.1	MUST	If, for some reason, these tests fail, the registration MUST be rejected.
+4.2.1	MUST	If only an A-label was provided and the conversion to a U-label is not performed, the registry MUST still verify that the A-label is superficially valid, i.e., that it does not violate any of the rules of Punycode encoding [RFC3492] such as the prohibition on trailing hyphen-minus, the requirement that all characters be ASCII, and so on.
+4.2.1	MUST NOT	Strings that appear to be A-labels (e.g., they start with "xn--") and strings that are supplied to the registry in a context reserved for A-labels (such as a field in a form to be filled out), but that are not valid A-labels as described in this paragraph, MUST NOT be placed in DNS zones that support IDNA.
+4.2.1	MAY	Klensin Standards Track [Page 7] RFC 5891 IDNA2008 Protocol August 2010 If only an A-label is provided, the conversion to a U-label is not performed, but the superficial tests described in the previous paragraph are performed, registration procedures MAY, and usually will, bypass the tests and actions in the balance of Section 4.2 and in Sections 4.3 and 4.4.
+4.2.2	MUST NOT	The candidate Unicode string MUST NOT contain characters that appear in the "DISALLOWED" and "UNASSIGNED" lists specified in the Tables document [RFC5892].
+4.2.3.1	MUST NOT	The Unicode string MUST NOT contain "--" (two consecutive hyphens) in the third and fourth character positions and MUST NOT start or end with a "-" (hyphen).
+4.2.3.2	MUST NOT	The Unicode string MUST NOT begin with a combining mark or combining character (see The Unicode Standard, Section 2.11 [Unicode] for an exact definition).
+4.2.3.3	MUST NOT	The Unicode string MUST NOT contain any characters whose validity is context-dependent, unless the validity is positively confirmed by a contextual rule.
+4.2.3.3	MUST	To check this, each code point identified as CONTEXTJ or CONTEXTO in the Tables document [RFC5892] MUST have a non-null rule.
+4.2.3.4	MUST	If the proposed label contains any characters from scripts that are written from right to left, it MUST meet the Bidi criteria [RFC5893].
+5.2	MUST	The result MUST be a Unicode string in NFC form.
+5.3	MAY	If the input to this procedure appears to be an A-label (i.e., it starts in "xn--", interpreted case-insensitively), the lookup application MAY attempt to convert it to a U-label, first ensuring that the A-label is entirely in lowercase (converting it to lowercase Klensin Standards Track [Page 10] RFC 5891 IDNA2008 Protocol August 2010 if necessary), and apply the tests of Section 5.4 and the conversion of Section 5.5 to that form.
+5.3	MUST	If the label is converted to Unicode (i.e., to U-label form) using the Punycode decoding algorithm, then the processing specified in those two sections MUST be performed, and the label MUST be rejected if the resulting label is not identical to the original.
+5.3	SHOULD	Conversion from the A-label and testing that the result is a U-label SHOULD be performed if the domain name will later be presented to the user in native character form (this requires that the lookup application be IDNA-aware).
+5.3	SHOULD	If those steps are not performed, the lookup process SHOULD at least test to determine that the string is actually an A-label, examining it for the invalid formats specified in the Punycode decoding specification.
+5.3	MAY	Applications that are not IDNA-aware will obviously omit that testing; others MAY treat the string as opaque to avoid the additional processing at the expense of providing less protection and information to users.
+5.4	MUST	Putative U-labels with any of the following characteristics MUST be rejected prior to DNS lookup: o Labels that are not in NFC [Unicode-UAX15].
+5.4	MAY	Applications resolving DNS names or carrying out equivalent operations are not required to test contextual rules for "CONTEXTO" characters, only to verify that a rule is defined (although they MAY make such tests to provide better protection or give better information to the user).
+5.4	SHOULD	In addition, the application SHOULD apply the following test.
+5.4	MUST	For all other strings, the lookup application MUST rely on the presence or absence of labels in the DNS to determine the validity of those labels and the validity of the characters they contain.
+FILE references/rfc5892.txt
+SECTIONS
+1		Introduction
+2		Category Definitions Used to Calculate Derived Property Value
+2.1	2	LetterDigits (A)
+2.2	2	Unstable (B)
+2.3	2	IgnorableProperties (C)
+2.4	2	IgnorableBlocks (D)
+2.5	2	LDH (E)
+2.6	2	Exceptions (F)
+2.7	2	BackwardCompatible (G)
+2.8	2	JoinControl (H)
+2.9	2	OldHangulJamo (I)
+2.10	2	Unassigned (J)
+3		Calculation of the Derived Property
+4		Code Points
+5		IANA Considerations
+5.1	5	IDNA-Derived Property Value Registry
+5.2	5	IDNA Context Registry
+5.2.1	5.2	Template for Context Registry
+6		Security Considerations
+7		Acknowledgements
+0100		; DISALLOWED  # LATIN CAPITAL LETTER A WITH MACRON
+0101		; PVALID      # LATIN SMALL LETTER A WITH MACRON
+0102		; DISALLOWED  # LATIN CAPITAL LETTER A WITH BREVE
+0103		; PVALID      # LATIN SMALL LETTER A WITH BREVE
+0104		; DISALLOWED  # LATIN CAPITAL LETTER A WITH OGONEK
+0105		; PVALID      # LATIN SMALL LETTER A WITH OGONEK
+0106		; DISALLOWED  # LATIN CAPITAL LETTER C WITH ACUTE
+0107		; PVALID      # LATIN SMALL LETTER C WITH ACUTE
+0108		; DISALLOWED  # LATIN CAPITAL LETTER C WITH CIRCUMFLEX
+0109		; PVALID      # LATIN SMALL LETTER C WITH CIRCUMFLEX
+0110		; DISALLOWED  # LATIN CAPITAL LETTER D WITH STROKE
+0111		; PVALID      # LATIN SMALL LETTER D WITH STROKE
+0112		; DISALLOWED  # LATIN CAPITAL LETTER E WITH MACRON
+0113		; PVALID      # LATIN SMALL LETTER E WITH MACRON
+0114		; DISALLOWED  # LATIN CAPITAL LETTER E WITH BREVE
+0115		; PVALID      # LATIN SMALL LETTER E WITH BREVE
+0116		; DISALLOWED  # LATIN CAPITAL LETTER E WITH DOT ABOVE
+0117		; PVALID      # LATIN SMALL LETTER E WITH DOT ABOVE
+0118		; DISALLOWED  # LATIN CAPITAL LETTER E WITH OGONEK
+0119		; PVALID      # LATIN SMALL LETTER E WITH OGONEK
+0120		; DISALLOWED  # LATIN CAPITAL LETTER G WITH DOT ABOVE
+0121		; PVALID      # LATIN SMALL LETTER G WITH DOT ABOVE
+0122		; DISALLOWED  # LATIN CAPITAL LETTER G WITH CEDILLA
+0123		; PVALID      # LATIN SMALL LETTER G WITH CEDILLA
+0124		; DISALLOWED  # LATIN CAPITAL LETTER H WITH CIRCUMFLEX
+0125		; PVALID      # LATIN SMALL LETTER H WITH CIRCUMFLEX
+0126		; DISALLOWED  # LATIN CAPITAL LETTER H WITH STROKE
+0127		; PVALID      # LATIN SMALL LETTER H WITH STROKE
+0128		; DISALLOWED  # LATIN CAPITAL LETTER I WITH TILDE
+0129		; PVALID      # LATIN SMALL LETTER I WITH TILDE
+0130		; DISALLOWED  # LATIN CAPITAL LETTER I WITH DOT ABOVE
+0131		; PVALID      # LATIN SMALL LETTER DOTLESS I
+0135		; PVALID      # LATIN SMALL LETTER J WITH CIRCUMFLEX
+0136		; DISALLOWED  # LATIN CAPITAL LETTER K WITH CEDILLA
+0139		; DISALLOWED  # LATIN CAPITAL LETTER L WITH ACUTE
+0142		; PVALID      # LATIN SMALL LETTER L WITH STROKE
+0143		; DISALLOWED  # LATIN CAPITAL LETTER N WITH ACUTE
+0144		; PVALID      # LATIN SMALL LETTER N WITH ACUTE
+0145		; DISALLOWED  # LATIN CAPITAL LETTER N WITH CEDILLA
+0146		; PVALID      # LATIN SMALL LETTER N WITH CEDILLA
+0147		; DISALLOWED  # LATIN CAPITAL LETTER N WITH CARON
+0148		; PVALID      # LATIN SMALL LETTER N WITH CARON
+0150		; DISALLOWED  # LATIN CAPITAL LETTER O WITH DOUBLE ACUTE
+0151		; PVALID      # LATIN SMALL LETTER O WITH DOUBLE ACUTE
+0152		; DISALLOWED  # LATIN CAPITAL LIGATURE OE
+0153		; PVALID      # LATIN SMALL LIGATURE OE
+0154		; DISALLOWED  # LATIN CAPITAL LETTER R WITH ACUTE
+0155		; PVALID      # LATIN SMALL LETTER R WITH ACUTE
+0156		; DISALLOWED  # LATIN CAPITAL LETTER R WITH CEDILLA
+0157		; PVALID      # LATIN SMALL LETTER R WITH CEDILLA
+0158		; DISALLOWED  # LATIN CAPITAL LETTER R WITH CARON
+0159		; PVALID      # LATIN SMALL LETTER R WITH CARON
+0160		; DISALLOWED  # LATIN CAPITAL LETTER S WITH CARON
+0161		; PVALID      # LATIN SMALL LETTER S WITH CARON
+0162		; DISALLOWED  # LATIN CAPITAL LETTER T WITH CEDILLA
+0163		; PVALID      # LATIN SMALL LETTER T WITH CEDILLA
+0164		; DISALLOWED  # LATIN CAPITAL LETTER T WITH CARON
+0165		; PVALID      # LATIN SMALL LETTER T WITH CARON
+0166		; DISALLOWED  # LATIN CAPITAL LETTER T WITH STROKE
+0167		; PVALID      # LATIN SMALL LETTER T WITH STROKE
+0168		; DISALLOWED  # LATIN CAPITAL LETTER U WITH TILDE
+0169		; PVALID      # LATIN SMALL LETTER U WITH TILDE
+0170		; DISALLOWED  # LATIN CAPITAL LETTER U WITH DOUBLE ACUTE
+0171		; PVALID      # LATIN SMALL LETTER U WITH DOUBLE ACUTE
+0172		; DISALLOWED  # LATIN CAPITAL LETTER U WITH OGONEK
+0173		; PVALID      # LATIN SMALL LETTER U WITH OGONEK
+0174		; DISALLOWED  # LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+0175		; PVALID      # LATIN SMALL LETTER W WITH CIRCUMFLEX
+0176		; DISALLOWED  # LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+0177		; PVALID      # LATIN SMALL LETTER Y WITH CIRCUMFLEX
+0180		; PVALID      # LATIN SMALL LETTER B WITH STROKE
+0183		; PVALID      # LATIN SMALL LETTER B WITH TOPBAR
+0184		; DISALLOWED  # LATIN CAPITAL LETTER TONE SIX
+0185		; PVALID      # LATIN SMALL LETTER TONE SIX
+0188		; PVALID      # LATIN SMALL LETTER C WITH HOOK
+0192		; PVALID      # LATIN SMALL LETTER F WITH HOOK
+0195		; PVALID      # LATIN SMALL LETTER HV
+0200		; DISALLOWED  # LATIN CAPITAL LETTER A WITH DOUBLE GRAVE
+0201		; PVALID      # LATIN SMALL LETTER A WITH DOUBLE GRAVE
+0202		; DISALLOWED  # LATIN CAPITAL LETTER A WITH INVERTED BREVE
+0203		; PVALID      # LATIN SMALL LETTER A WITH INVERTED BREVE
+0204		; DISALLOWED  # LATIN CAPITAL LETTER E WITH DOUBLE GRAVE
+0205		; PVALID      # LATIN SMALL LETTER E WITH DOUBLE GRAVE
+0206		; DISALLOWED  # LATIN CAPITAL LETTER E WITH INVERTED BREVE
+0207		; PVALID      # LATIN SMALL LETTER E WITH INVERTED BREVE
+0208		; DISALLOWED  # LATIN CAPITAL LETTER I WITH DOUBLE GRAVE
+0209		; PVALID      # LATIN SMALL LETTER I WITH DOUBLE GRAVE
+0210		; DISALLOWED  # LATIN CAPITAL LETTER R WITH DOUBLE GRAVE
+0211		; PVALID      # LATIN SMALL LETTER R WITH DOUBLE GRAVE
+0212		; DISALLOWED  # LATIN CAPITAL LETTER R WITH INVERTED BREVE
+0213		; PVALID      # LATIN SMALL LETTER R WITH INVERTED BREVE
+0214		; DISALLOWED  # LATIN CAPITAL LETTER U WITH DOUBLE GRAVE
+0215		; PVALID      # LATIN SMALL LETTER U WITH DOUBLE GRAVE
+0216		; DISALLOWED  # LATIN CAPITAL LETTER U WITH INVERTED BREVE
+0217		; PVALID      # LATIN SMALL LETTER U WITH INVERTED BREVE
+0218		; DISALLOWED  # LATIN CAPITAL LETTER S WITH COMMA BELOW
+0219		; PVALID      # LATIN SMALL LETTER S WITH COMMA BELOW
+0220		; DISALLOWED  # LATIN CAPITAL LETTER N WITH LONG RIGHT LEG
+0221		; PVALID      # LATIN SMALL LETTER D WITH CURL
+0222		; DISALLOWED  # LATIN CAPITAL LETTER OU
+0223		; PVALID      # LATIN SMALL LETTER OU
+0224		; DISALLOWED  # LATIN CAPITAL LETTER Z WITH HOOK
+0225		; PVALID      # LATIN SMALL LETTER Z WITH HOOK
+0226		; DISALLOWED  # LATIN CAPITAL LETTER A WITH DOT ABOVE
+0227		; PVALID      # LATIN SMALL LETTER A WITH DOT ABOVE
+0228		; DISALLOWED  # LATIN CAPITAL LETTER E WITH CEDILLA
+0229		; PVALID      # LATIN SMALL LETTER E WITH CEDILLA
+0230		; DISALLOWED  # LATIN CAPITAL LETTER O WITH DOT ABOVE AND MA
+0231		; PVALID      # LATIN SMALL LETTER O WITH DOT ABOVE AND MACR
+0232		; DISALLOWED  # LATIN CAPITAL LETTER Y WITH MACRON
+0241		; DISALLOWED  # LATIN CAPITAL LETTER GLOTTAL STOP
+0242		; PVALID      # LATIN SMALL LETTER GLOTTAL STOP
+0247		; PVALID      # LATIN SMALL LETTER E WITH STROKE
+0248		; DISALLOWED  # LATIN CAPITAL LETTER J WITH STROKE
+0249		; PVALID      # LATIN SMALL LETTER J WITH STROKE
+0342		; PVALID      # COMBINING GREEK PERISPOMENI
+0370		; DISALLOWED  # GREEK CAPITAL LETTER HETA
+0371		; PVALID      # GREEK SMALL LETTER HETA
+0372		; DISALLOWED  # GREEK CAPITAL LETTER ARCHAIC SAMPI
+0373		; PVALID      # GREEK SMALL LETTER ARCHAIC SAMPI
+0374		; DISALLOWED  # GREEK NUMERAL SIGN
+0375		; CONTEXTO    # GREEK LOWER NUMERAL SIGN
+0376		; DISALLOWED  # GREEK CAPITAL LETTER PAMPHYLIAN DIGAMMA
+0377		; PVALID      # GREEK SMALL LETTER PAMPHYLIAN DIGAMMA
+0390		; PVALID      # GREEK SMALL LETTER IOTA WITH DIALYTIKA AND T
+0460		; DISALLOWED  # CYRILLIC CAPITAL LETTER OMEGA
+0461		; PVALID      # CYRILLIC SMALL LETTER OMEGA
+0462		; DISALLOWED  # CYRILLIC CAPITAL LETTER YAT
+0463		; PVALID      # CYRILLIC SMALL LETTER YAT
+0464		; DISALLOWED  # CYRILLIC CAPITAL LETTER IOTIFIED E
+0465		; PVALID      # CYRILLIC SMALL LETTER IOTIFIED E
+0466		; DISALLOWED  # CYRILLIC CAPITAL LETTER LITTLE YUS
+0467		; PVALID      # CYRILLIC SMALL LETTER LITTLE YUS
+0468		; DISALLOWED  # CYRILLIC CAPITAL LETTER IOTIFIED LITTLE YUS
+0469		; PVALID      # CYRILLIC SMALL LETTER IOTIFIED LITTLE YUS
+0470		; DISALLOWED  # CYRILLIC CAPITAL LETTER PSI
+0471		; PVALID      # CYRILLIC SMALL LETTER PSI
+0472		; DISALLOWED  # CYRILLIC CAPITAL LETTER FITA
+0473		; PVALID      # CYRILLIC SMALL LETTER FITA
+0474		; DISALLOWED  # CYRILLIC CAPITAL LETTER IZHITSA
+0475		; PVALID      # CYRILLIC SMALL LETTER IZHITSA
+0476		; DISALLOWED  # CYRILLIC CAPITAL LETTER IZHITSA WITH DOUBLE
+0477		; PVALID      # CYRILLIC SMALL LETTER IZHITSA WITH DOUBLE GR
+0478		; DISALLOWED  # CYRILLIC CAPITAL LETTER UK
+0479		; PVALID      # CYRILLIC SMALL LETTER UK
+0480		; DISALLOWED  # CYRILLIC CAPITAL LETTER KOPPA
+0481		; PVALID      # CYRILLIC SMALL LETTER KOPPA
+0482		; DISALLOWED  # CYRILLIC THOUSANDS SIGN
+0490		; DISALLOWED  # CYRILLIC CAPITAL LETTER GHE WITH UPTURN
+0491		; PVALID      # CYRILLIC SMALL LETTER GHE WITH UPTURN
+0492		; DISALLOWED  # CYRILLIC CAPITAL LETTER GHE WITH STROKE
+0493		; PVALID      # CYRILLIC SMALL LETTER GHE WITH STROKE
+0494		; DISALLOWED  # CYRILLIC CAPITAL LETTER GHE WITH MIDDLE HOOK
+0495		; PVALID      # CYRILLIC SMALL LETTER GHE WITH MIDDLE HOOK
+0496		; DISALLOWED  # CYRILLIC CAPITAL LETTER ZHE WITH DESCENDER
+0497		; PVALID      # CYRILLIC SMALL LETTER ZHE WITH DESCENDER
+0498		; DISALLOWED  # CYRILLIC CAPITAL LETTER ZE WITH DESCENDER
+0499		; PVALID      # CYRILLIC SMALL LETTER ZE WITH DESCENDER
+0500		; DISALLOWED  # CYRILLIC CAPITAL LETTER KOMI DE
+0501		; PVALID      # CYRILLIC SMALL LETTER KOMI DE
+0502		; DISALLOWED  # CYRILLIC CAPITAL LETTER KOMI DJE
+0503		; PVALID      # CYRILLIC SMALL LETTER KOMI DJE
+0504		; DISALLOWED  # CYRILLIC CAPITAL LETTER KOMI ZJE
+0505		; PVALID      # CYRILLIC SMALL LETTER KOMI ZJE
+0506		; DISALLOWED  # CYRILLIC CAPITAL LETTER KOMI DZJE
+0507		; PVALID      # CYRILLIC SMALL LETTER KOMI DZJE
+0508		; DISALLOWED  # CYRILLIC CAPITAL LETTER KOMI LJE
+0509		; PVALID      # CYRILLIC SMALL LETTER KOMI LJE
+0510		; DISALLOWED  # CYRILLIC CAPITAL LETTER REVERSED ZE
+0511		; PVALID      # CYRILLIC SMALL LETTER REVERSED ZE
+0512		; DISALLOWED  # CYRILLIC CAPITAL LETTER EL WITH HOOK
+0513		; PVALID      # CYRILLIC SMALL LETTER EL WITH HOOK
+0514		; DISALLOWED  # CYRILLIC CAPITAL LETTER LHA
+0515		; PVALID      # CYRILLIC SMALL LETTER LHA
+0516		; DISALLOWED  # CYRILLIC CAPITAL LETTER RHA
+0517		; PVALID      # CYRILLIC SMALL LETTER RHA
+0518		; DISALLOWED  # CYRILLIC CAPITAL LETTER YAE
+0519		; PVALID      # CYRILLIC SMALL LETTER YAE
+0520		; DISALLOWED  # CYRILLIC CAPITAL LETTER EL WITH MIDDLE HOOK
+0521		; PVALID      # CYRILLIC SMALL LETTER EL WITH MIDDLE HOOK
+0522		; DISALLOWED  # CYRILLIC CAPITAL LETTER EN WITH MIDDLE HOOK
+0523		; PVALID      # CYRILLIC SMALL LETTER EN WITH MIDDLE HOOK
+0524		; DISALLOWED  # CYRILLIC CAPITAL LETTER PE WITH DESCENDER
+0525		; PVALID      # CYRILLIC SMALL LETTER PE WITH DESCENDER
+0559		; PVALID      # ARMENIAN MODIFIER LETTER LEFT HALF RING
+0560		; UNASSIGNED  # <reserved>
+0587		; DISALLOWED  # ARMENIAN SMALL LIGATURE ECH YIWN
+0588		; UNASSIGNED  # <reserved>
+0620		; UNASSIGNED  # <reserved>
+0640		; DISALLOWED  # ARABIC TATWEEL
+0970		; DISALLOWED  # DEVANAGARI ABBREVIATION SIGN
+0980		; UNASSIGNED  # <reserved>
+0984		; UNASSIGNED  # <reserved>
+1249		; UNASSIGNED  # <reserved>
+1257		; UNASSIGNED  # <reserved>
+1258		; PVALID      # ETHIOPIC SYLLABLE QHWA
+1259		; UNASSIGNED  # <reserved>
+1289		; UNASSIGNED  # <reserved>
+1311		; UNASSIGNED  # <reserved>
+1400		; DISALLOWED  # CANADIAN SYLLABICS HYPHEN
+1680		; DISALLOWED  # OGHAM SPACE MARK
+1771		; UNASSIGNED  # <reserved>
+1940		; DISALLOWED  # LIMBU SIGN LOO
+2184		; PVALID      # LATIN SMALL LETTER REVERSED C
+2700		; UNASSIGNED  # <reserved>
+2705		; UNASSIGNED  # <reserved>
+2728		; UNASSIGNED  # <reserved>
+3040		; UNASSIGNED  # <reserved>
+10027		; UNASSIGNED  # <reserved>
+10341		; DISALLOWED  # GOTHIC LETTER NINETY
+10808		; PVALID      # CYPRIOT SYLLABLE JO
+10809		; UNASSIGNED  # <reserved>
+10836		; UNASSIGNED  # <reserved>
+10856		; UNASSIGNED  # <reserved>
+8		References
+8.1	8	Normative References
+8.2	8	Informative References
+PRODUCTIONS
+PROVISIONS
+1	REQUIRED	Faltstrom Standards Track [Page 3] RFC 5892 IDNA Code Points August 2010 o CONTEXTUAL RULE REQUIRED: Some characteristics of the character, such as it being invisible in certain contexts or problematic in others, require that it not be used in labels unless specific other characters or properties are present.
+1	REQUIRED	There are two subdivisions of CONTEXTUAL RULE REQUIRED, one for Join_controls (called CONTEXTJ) and for other characters (called CONTEXTO).
+1	REQUIRED	A character with the derived property value CONTEXTJ or CONTEXTO (CONTEXTUAL RULE REQUIRED) is not to be used unless an appropriate rule has been established and the context of the character is consistent with that rule.
+1	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC2119].
+7	MUST	GREEK LOWER NUMERAL SIGN (KERAIA) Code point: U+0375 Overview: The script of the following character MUST be Greek.
+7	MUST	HEBREW PUNCTUATION GERESH Code point: U+05F3 Overview: The script of the preceding character MUST be Hebrew.
+7	MUST	HEBREW PUNCTUATION GERSHAYIM Code point: U+05F4 Overview: The script of the preceding character MUST be Hebrew.
+FILE references/rfc5893.txt
+SECTIONS
+1		Introduction
+1.1	1	Purpose and Applicability
+1.2	1	Background and History
+1.3	1	Structure of the Rest of This Document
+1.4	1	Terminology
+2		The Bidi Rule
+3		The Requirement Set for the Bidi Rule
+4		Examples of Issues Found with RFC 3454
+4.1	4	Dhivehi
+4.2	4	Yiddish
+4.3	4	Strings with Numbers
+5		Troublesome Situations and Guidelines
+6		Other Issues in Need of Resolution
+7		Compatibility Considerations
+7.1	7	Backwards Compatibility Considerations
+7.2	7	Forward Compatibility Considerations
+8		Security Considerations
+9		Acknowledgements
+10		References
+10.1	10	Normative References
+10.2	10	Informative References
+PRODUCTIONS
+PROVISIONS
+1.2	MUST	The "Stringprep" specification [RFC3454], part of IDNA2003, made the following statement in its Section 6 on the Bidi algorithm: 3) If a string contains any RandALCat character, a RandALCat character MUST be the first character of the string, and a RandALCat character MUST be the last character of the string.
+FILE references/rfc5894.txt
+SECTIONS
+1		Introduction
+1.1	1	Context and Overview
+1.2	1	Terminology
+1.2.1	1.2	DNS "Name" Terminology
+1.2.2	1.2	New Terminology and Restrictions
+1.3	1	Objectives
+1.4	1	Applicability and Function of IDNA
+1.5	1	Comprehensibility of IDNA Mechanisms and Processing
+2		Processing in IDNA2008
+3		Permitted Characters: An Inclusion List
+3.1	3	A Tiered Model of Permitted Characters and Labels
+3.1.1	3.1	PROTOCOL-VALID
+3.1.2	3.1	CONTEXTUAL RULE REQUIRED
+3.1.2.1	3.1.2	Contextual Restrictions
+3.1.2.2	3.1.2	Rules and Their Application
+3.1.3	3.1	DISALLOWED
+3.1.4	3.1	UNASSIGNED
+3.2	3	Registration Policy
+3.3	3	Layered Restrictions: Tables, Context, Registration, and
+4		Application-Related Issues
+4.1	4	Display and Network Order
+4.2	4	Entry and Display in Applications
+4.3	4	Linguistic Expectations: Ligatures, Digraphs, and Alternate
+4.4	4	Case Mapping and Related Issues
+4.5	4	Right-to-Left Text
+5		IDNs and the Robustness Principle
+6		Front-end and User Interface Processing for Lookup
+7		Migration from IDNA2003 and Unicode Version Synchronization
+7.1	7	Design Criteria
+7.1.1	7.1	Summary and Discussion of IDNA Validity Criteria
+7.1.2	7.1	Labels in Registration
+7.1.3	7.1	Labels in Lookup
+7.2	7	Changes in Character Interpretations
+7.2.1	7.2	Character Changes: Eszett and Final Sigma
+7.2.2	7.2	Character Changes: Zero Width Joiner and Zero Width Non-Joiner
+7.2.3	7.2	Character Changes and the Need for Transition
+7.2.4	7.2	Transition Strategies
+7.3	7	Elimination of Character Mapping
+7.4	7	The Question of Prefix Changes
+7.4.1	7.4	Conditions Requiring a Prefix Change
+7.4.2	7.4	Conditions Not Requiring a Prefix Change
+7.4.3	7.4	Implications of Prefix Changes
+7.5	7	Stringprep Changes and Compatibility
+7.6	7	The Symbol Question
+7.7	7	Migration between Unicode Versions: Unassigned Code Points
+7.8	7	Other Compatibility Issues
+8		Name Server Considerations
+8.1	8	Processing Non-ASCII Strings
+8.2	8	Root and Other DNS Server Considerations
+9		Internationalization Considerations
+10		IANA Considerations
+10.1	10	IDNA Character Registry
+10.2	10	IDNA Context Registry
+10.3	10	IANA Repository of IDN Practices of TLDs
+11		Security Considerations
+11.1	11	General Security Issues with IDNA
+12		Acknowledgments
+13		Contributors
+14		References
+14.1	14	Normative References
+14.2	14	Informative References
+PRODUCTIONS
+PROVISIONS
+3.1	REQUIRED	IDNA2008 divides all possible Unicode code points into four categories: PROTOCOL-VALID, CONTEXTUAL RULE REQUIRED, DISALLOWED, and UNASSIGNED.
+3.1.2.1	REQUIRED	Characters with contextual restrictions are identified as CONTEXTUAL RULE REQUIRED and are associated with a rule.
+7.7	REQUIRED	In summary, the status of an unassigned character with regard to the DISALLOWED, PROTOCOL-VALID, and CONTEXTUAL RULE REQUIRED categories cannot be evaluated until a character is actually assigned and known.
+10.1	REQUIRED	The distinction among the major categories "UNASSIGNED", "DISALLOWED", "PROTOCOL-VALID", and "CONTEXTUAL RULE REQUIRED" is made by special categories and rules that are integral elements of the Tables document.
+FILE references/tr46-36.html
+SECTIONS
+unicode-technical-standard-46		Unicode® Technical Standard #46
+unicode-idna-compatibility-processing		Unicode IDNA Compatibility Processing
+summary	unicode-idna-compatibility-processing	     Summary    
+status	unicode-idna-compatibility-processing	     Status    
+contents	unicode-idna-compatibility-processing	      Contents     
+1-introduction	unicode-idna-compatibility-processing	    1  Introduction    
+1-1-idna2003	1-introduction	    1.1  IDNA2003    
+1-2-idna2008	1-introduction	    1.2  IDNA2008    
+1-3-transition-considerations	1-introduction	    1.3  Transition Considerations    
+1-3-1-mapping	1-3-transition-considerations	    1.3.1  Mapping    
+1-3-2-deviations	1-3-transition-considerations	    1.3.2  Deviations    
+2-unicode-idna-compatibility-processing	unicode-idna-compatibility-processing	    2  Unicode     IDNA Compatibility Processing    
+2-1-display-of-internationalized-domain-names	2-unicode-idna-compatibility-processing	    2.1  Display of     Internationalized Domain Names    
+2-2-registries	2-unicode-idna-compatibility-processing	    2.2  Registries     
+2-3-notation	2-unicode-idna-compatibility-processing	    2.3  Notation    
+3-conformance	unicode-idna-compatibility-processing	    3  Conformance    
+3-1-std3-rules	3-conformance	    3.1  STD3 Rules    
+4-processing	unicode-idna-compatibility-processing	    4  Processing    
+4-1-validity-criteria	4-processing	    4.1  Validity     Criteria    
+4-1-1-usestd3asciirules	4-1-validity-criteria	    4.1.1  UseSTD3ASCIIRules    
+4-1-2-right-to-left-scripts	4-1-validity-criteria	    4.1.2  Right-to-Left     Scripts    
+4-2-toascii	4-processing	    4.2  ToASCII    
+4-3-tounicode	4-processing	     4.3  ToUnicode     
+4-4-preprocessing-for-idna2008	4-processing	    4.4  Preprocessing     for IDNA2008    
+4-5-implementation-notes	4-processing	    4.5  Implementation     Notes    
+5-idna-mapping-table	unicode-idna-compatibility-processing	    5  IDNA     Mapping Table    
+6-mapping-table-derivation	unicode-idna-compatibility-processing	    6  Mapping     Table Derivation    
+step-1-define-a-base-mapping	6-mapping-table-derivation	      Step 1: Define a base mapping     
+step-2-specify-the-base-valid-set	6-mapping-table-derivation	      Step 2: Specify the base valid set     
+step-3-specify-the-base-exclusion-set	6-mapping-table-derivation	      Step 3: Specify the base exclusion      set     
+step-4-specify-the-deviation-set	6-mapping-table-derivation	      Step 4: Specify the deviation set     
+step-5-specify-changes-for-backward-compatibility	6-mapping-table-derivation	      Step 5: Specify changes for backward compatibility     
+step-6-produce-the-initial-status-and-mapping-values	6-mapping-table-derivation	      Step 6: Produce the initial Status      and Mapping values     
+step-7-produce-the-final-status-and-mapping-values	6-mapping-table-derivation	      Step 7: Produce the final Status      and Mapping values     
+7-idna-comparison	unicode-idna-compatibility-processing	    7  IDNA Comparison    
+8-conformance-testing	unicode-idna-compatibility-processing	    8  Conformance     Testing    
+8-1-format	8-conformance-testing	    8.1  Format    
+8-2-testing-conformance	8-conformance-testing	    8.2  Testing Conformance    
+8-3-migration	8-conformance-testing	    8.3  Migration  
+16-0	8-3-migration	16.0
+11-0	8-3-migration	11.0
+9-idna-derived-property	unicode-idna-compatibility-processing	    9  IDNA     Derived Property    
+acknowledgments	unicode-idna-compatibility-processing	     Acknowledgments    
+references	unicode-idna-compatibility-processing	     References    
+modifications	unicode-idna-compatibility-processing	     Modifications    
+revision-36	modifications	 Revision 36 
+PRODUCTIONS
+PROVISIONS

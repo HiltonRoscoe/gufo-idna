@@ -1,0 +1,42 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 citation records. This module is not a reasoned spine.
+# It imports the citation vocabulary. The spine does not.
+# Neither target ontology is imported. Neither class is subclassed.
+<https://hiltonroscoe.com/ns/gufo/idna#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/idna#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-IDNA citation records"@en ;
+    rdfs:comment "Bookkeeping for cited editions that are not the modeled editions. Not part of the domain T-box."@en .
+
+idna:citedUax15FromRfc5890 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15 as cited by RFC 5890"@en ;
+    rdfs:comment "Normalization Form C for a U-label. The bibliographic entry names one dated revision, and that revision is not the revision the normalization ontology models."@en ;
+    cit:citedEdition "Unicode Standard Annex #15, Revision 31, September 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+idna:citedUax15FromRfc5891 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15 as cited by RFC 5891"@en ;
+    rdfs:comment "The protocol's normalization citation names September 2009 and an undated latest URL. That pair is not one modeled edition."@en ;
+    cit:citedEdition "Unicode Standard Annex #15, September 2009, undated latest URL" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+idna:citedUax15FromRfc5892 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15 as cited by RFC 5892"@en ;
+    rdfs:comment "The tables document cites an undated annex URL and ties code points to Unicode 5.2. That is not the modeled revision."@en ;
+    cit:citedEdition "Unicode Standard Annex #15, undated, cited with Unicode 5.2 code points" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "revision 58, 2026-08-12, Unicode 18.0.0" .
+
+idna:citedUax9FromRfc5893 a markup:ReferencedPublication ;
+    rdfs:label "UAX #9 as cited by RFC 5893"@en ;
+    rdfs:comment "The bidi rule reads character classes from the bidirectional algorithm. The citation names September 2009 and an undated latest URL."@en ;
+    cit:citedEdition "Unicode Bidirectional Algorithm, September 2009, undated latest URL" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax9#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax9#> cit:modeledEdition "revision 52, 2026-09-01, Unicode 18.0.0" .

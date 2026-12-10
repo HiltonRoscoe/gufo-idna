@@ -1,0 +1,66 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/idna#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-IDNA spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this module.
+
+        The subject is IDNA2008 together with UTS #46 compatibility processing.
+        Pins: RFC 5890, RFC 5891, RFC 5892, RFC 5893, and RFC 5894 (August 2010),
+        RFC 3492 (March 2003), and UTS #46 revision 36, 2026-08-31, Unicode 18.0.0.
+        The undated UTS #46 URL is not the pin. Domain classes are in ontology/idna.ttl.
+        Reference rows, copied from docs/clause-map.md, before any axiom of a construct:
+
+        gUFO and markup are imports. They are not reference-table rows.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+
+        Unicode 5.2.0, cited by the August 2010 RFCs, is T4. No ontology is imported.
+        Unicode 18.0.0, the version UTS #46 revision 36 is reissued for, is T4.
+        The bibliography also says "latest". That word is not a dated match.
+        https://hiltonroscoe.com/ns/gufo/unicode# has no ontology. Not an import.
+        UAX #44, the character database, is T4. No ontology. Not an import.
+        RFC 1034, RFC 1035, and RFC 1123 are T4. No ontology. Not an import.
+        ANSI X3.4-1968 is T4. Not an import.
+        RFC 3490, RFC 3491, and RFC 3454 are T4 citations of IDNA2003 and stringprep.
+        No ontology. IDNA2008 is not a subclass of an IDNA2003 class.
+        The mapping draft named by the August 2010 RFCs is T4. It is not a member
+        of this ontology and it is not axiomatized here.
+
+        UAX #15 is T2. RFC 5890 cites revision 31, September 2009.
+        RFC 5891 cites the September 2009 annex and an undated latest URL.
+        RFC 5892 cites an undated annex URL with Unicode 5.2 code points.
+        https://hiltonroscoe.com/ns/gufo/uax15# models revision 58, 2026-08-12,
+        Unicode 18.0.0. The spine does not import that ontology.
+        This ontology does not declare a normalization-form class.
+        Records are in ontology/references.ttl, which is not a reasoned module.
+
+        UAX #9 is T2. RFC 5893 cites the bidirectional algorithm of September 2009
+        and an undated latest URL. https://hiltonroscoe.com/ns/gufo/uax9# models
+        revision 52, 2026-09-01, Unicode 18.0.0. The spine does not import it.
+        Bidi_Class membership is not re-axiomatized here.
+
+        RFC 3492 is a member of this ontology, not an external row.
+        UTS #46 processing is not a subclass of the IDNA2008 protocol.
+        IDNA2008 validates a label as presented and does not map it first.
+        UTS #46 maps code points before validation. That protocol axiom is false
+        of the compatibility processing. The classes are disjoint. They are the
+        same ontology, so the relation is not markup:alignsWith.
+
+        idna:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+idna:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

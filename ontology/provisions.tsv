@@ -1,0 +1,55 @@
+2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14, RFC 2119 [RFC2119].
+5	MUST	A decoder MUST recognize the letters in both uppercase and lowercase forms (including mixtures of both forms).
+5	SHOULD	An encoder SHOULD output only uppercase forms or only lowercase forms, unless it uses mixed- case annotation (see appendix A).
+1.1.2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC2119].
+2.3.1	MUST NOT	To allow for future use of mechanisms similar to IDNA, those labels MUST NOT be processed as Klensin Standards Track [Page 8] RFC 5890 IDNA Definitions August 2010 ordinary LDH labels by IDNA-conforming programs and SHOULD NOT be mixed with IDNA labels in the same zone.
+2.3.2.1	MUST	These strings MUST contain only characters specified elsewhere in this document series, and only in the contexts indicated as appropriate.
+2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14, RFC 2119 [RFC2119].
+3.1	MUST	Whenever a domain name is put into a domain name slot that is not IDNA-aware (see Section 2.3.2.6 of the Definitions document [RFC5890]), it MUST contain only ASCII characters (i.e., its labels must be either A-labels or NR-LDH labels), unless the DNS application is not subject to historical recommendations for "hostname"-style names (see RFC 1034 [RFC1034] and Section 3.2.1).
+3.1	MUST	Labels MUST be compared using equivalent forms: either both A-label forms or both U-label forms.
+3.1	MUST	A pair of A-labels MUST be compared as case-insensitive ASCII (as with all comparisons of ASCII DNS labels).
+3.1	MUST	U-labels MUST be compared as-is, without case folding or other intermediate steps.
+3.1	SHOULD	In many cases, not limited to comparison, validation may be important for other reasons and SHOULD be performed.
+3.1	MUST	Labels being registered MUST conform to the requirements of Section 4.
+3.1	MUST	Labels being looked up and the lookup process MUST conform to the requirements of Section 5.
+3.2	MUST	IDNs occupying domain name slots in those older protocols MUST be in A-label form until and unless those protocols and their implementations are explicitly upgraded to be aware of IDNs and to accept the U-label form.
+3.2	MUST	IDNs actually appearing in DNS queries or responses MUST be A-labels.
+3.2	MAY	Klensin Standards Track [Page 5] RFC 5891 IDNA2008 Protocol August 2010 IDNA-aware protocols and implementations MAY accept U-labels, A-labels, or both as those particular protocols specify.
+4.1	MUST	By the time a string enters the IDNA registration process as described in this specification, it MUST be in Unicode and in Normalization Form C (NFC [Unicode-UAX15]).
+4.1	MUST	Entities responsible for zone files ("registries") MUST accept only the exact string for which registration is requested, free of any mappings or local adjustments.
+4.1	MAY	They MAY accept that input in any of three forms: 1.
+4.1	RECOMMENDED	The first two of these forms are RECOMMENDED because the use of A-labels avoids any possibility of ambiguity.
+4.2.1	MUST	If both the U-label and A-label forms are available, the registry MUST ensure that the A-label form is in lowercase, perform a conversion to a U-label, perform the steps and tests described below on that U-label, and then verify that the A-label produced by the step in Section 4.4 matches the one provided as input.
+4.2.1	MUST	In addition, the U-label that was provided as input and the one obtained by conversion of the A-label MUST match exactly.
+4.2.1	MUST	If, for some reason, these tests fail, the registration MUST be rejected.
+4.2.1	MUST	If only an A-label was provided and the conversion to a U-label is not performed, the registry MUST still verify that the A-label is superficially valid, i.e., that it does not violate any of the rules of Punycode encoding [RFC3492] such as the prohibition on trailing hyphen-minus, the requirement that all characters be ASCII, and so on.
+4.2.1	MUST NOT	Strings that appear to be A-labels (e.g., they start with "xn--") and strings that are supplied to the registry in a context reserved for A-labels (such as a field in a form to be filled out), but that are not valid A-labels as described in this paragraph, MUST NOT be placed in DNS zones that support IDNA.
+4.2.1	MAY	Klensin Standards Track [Page 7] RFC 5891 IDNA2008 Protocol August 2010 If only an A-label is provided, the conversion to a U-label is not performed, but the superficial tests described in the previous paragraph are performed, registration procedures MAY, and usually will, bypass the tests and actions in the balance of Section 4.2 and in Sections 4.3 and 4.4.
+4.2.2	MUST NOT	The candidate Unicode string MUST NOT contain characters that appear in the "DISALLOWED" and "UNASSIGNED" lists specified in the Tables document [RFC5892].
+4.2.3.1	MUST NOT	The Unicode string MUST NOT contain "--" (two consecutive hyphens) in the third and fourth character positions and MUST NOT start or end with a "-" (hyphen).
+4.2.3.2	MUST NOT	The Unicode string MUST NOT begin with a combining mark or combining character (see The Unicode Standard, Section 2.11 [Unicode] for an exact definition).
+4.2.3.3	MUST NOT	The Unicode string MUST NOT contain any characters whose validity is context-dependent, unless the validity is positively confirmed by a contextual rule.
+4.2.3.3	MUST	To check this, each code point identified as CONTEXTJ or CONTEXTO in the Tables document [RFC5892] MUST have a non-null rule.
+4.2.3.4	MUST	If the proposed label contains any characters from scripts that are written from right to left, it MUST meet the Bidi criteria [RFC5893].
+5.2	MUST	The result MUST be a Unicode string in NFC form.
+5.3	MAY	If the input to this procedure appears to be an A-label (i.e., it starts in "xn--", interpreted case-insensitively), the lookup application MAY attempt to convert it to a U-label, first ensuring that the A-label is entirely in lowercase (converting it to lowercase Klensin Standards Track [Page 10] RFC 5891 IDNA2008 Protocol August 2010 if necessary), and apply the tests of Section 5.4 and the conversion of Section 5.5 to that form.
+5.3	MUST	If the label is converted to Unicode (i.e., to U-label form) using the Punycode decoding algorithm, then the processing specified in those two sections MUST be performed, and the label MUST be rejected if the resulting label is not identical to the original.
+5.3	SHOULD	Conversion from the A-label and testing that the result is a U-label SHOULD be performed if the domain name will later be presented to the user in native character form (this requires that the lookup application be IDNA-aware).
+5.3	SHOULD	If those steps are not performed, the lookup process SHOULD at least test to determine that the string is actually an A-label, examining it for the invalid formats specified in the Punycode decoding specification.
+5.3	MAY	Applications that are not IDNA-aware will obviously omit that testing; others MAY treat the string as opaque to avoid the additional processing at the expense of providing less protection and information to users.
+5.4	MUST	Putative U-labels with any of the following characteristics MUST be rejected prior to DNS lookup: o Labels that are not in NFC [Unicode-UAX15].
+5.4	MAY	Applications resolving DNS names or carrying out equivalent operations are not required to test contextual rules for "CONTEXTO" characters, only to verify that a rule is defined (although they MAY make such tests to provide better protection or give better information to the user).
+5.4	SHOULD	In addition, the application SHOULD apply the following test.
+5.4	MUST	For all other strings, the lookup application MUST rely on the presence or absence of labels in the DNS to determine the validity of those labels and the validity of the characters they contain.
+1	REQUIRED	Faltstrom Standards Track [Page 3] RFC 5892 IDNA Code Points August 2010 o CONTEXTUAL RULE REQUIRED: Some characteristics of the character, such as it being invisible in certain contexts or problematic in others, require that it not be used in labels unless specific other characters or properties are present.
+1	REQUIRED	There are two subdivisions of CONTEXTUAL RULE REQUIRED, one for Join_controls (called CONTEXTJ) and for other characters (called CONTEXTO).
+1	REQUIRED	A character with the derived property value CONTEXTJ or CONTEXTO (CONTEXTUAL RULE REQUIRED) is not to be used unless an appropriate rule has been established and the context of the character is consistent with that rule.
+1	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC2119].
+7	MUST	GREEK LOWER NUMERAL SIGN (KERAIA) Code point: U+0375 Overview: The script of the following character MUST be Greek.
+7	MUST	HEBREW PUNCTUATION GERESH Code point: U+05F3 Overview: The script of the preceding character MUST be Hebrew.
+7	MUST	HEBREW PUNCTUATION GERSHAYIM Code point: U+05F4 Overview: The script of the preceding character MUST be Hebrew.
+1.2	MUST	The "Stringprep" specification [RFC3454], part of IDNA2003, made the following statement in its Section 6 on the Bidi algorithm: 3) If a string contains any RandALCat character, a RandALCat character MUST be the first character of the string, and a RandALCat character MUST be the last character of the string.
+3.1	REQUIRED	IDNA2008 divides all possible Unicode code points into four categories: PROTOCOL-VALID, CONTEXTUAL RULE REQUIRED, DISALLOWED, and UNASSIGNED.
+3.1.2.1	REQUIRED	Characters with contextual restrictions are identified as CONTEXTUAL RULE REQUIRED and are associated with a rule.
+7.7	REQUIRED	In summary, the status of an unassigned character with regard to the DISALLOWED, PROTOCOL-VALID, and CONTEXTUAL RULE REQUIRED categories cannot be evaluated until a character is actually assigned and known.
+10.1	REQUIRED	The distinction among the major categories "UNASSIGNED", "DISALLOWED", "PROTOCOL-VALID", and "CONTEXTUAL RULE REQUIRED" is made by special categories and rules that are integral elements of the Tables document.

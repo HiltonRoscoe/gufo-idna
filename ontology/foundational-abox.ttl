@@ -1,0 +1,85 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/idna#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/idna#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-IDNA spine examples"@en ;
+    rdfs:comment "The pinned publications, and T4 citations. T2 records are in ontology/references.ttl. This module declares no domain class."@en .
+
+# The subject documents. RFC 5890 is the framework that tracks this ontology.
+# UTS #46 is the other host: compatibility processing, not a second namespace.
+idna:rfc5890 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 5890"@en ;
+    rdfs:comment "Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework, August 2010. This is the tracked edition. It obsoletes RFC 3490."@en .
+
+idna:rfc5891 a markup:NormativePublication ;
+    rdfs:label "RFC 5891"@en ;
+    rdfs:comment "Internationalized Domain Names in Applications (IDNA): Protocol, August 2010. Registration and lookup are stated here."@en .
+
+idna:rfc5892 a markup:NormativePublication ;
+    rdfs:label "RFC 5892"@en ;
+    rdfs:comment "The Unicode Code Points and Internationalized Domain Names for Applications (IDNA), August 2010. Derived-property values are calculated here for Unicode 5.2."@en .
+
+idna:rfc5893 a markup:NormativePublication ;
+    rdfs:label "RFC 5893"@en ;
+    rdfs:comment "Right-to-Left Scripts for Internationalized Domain Names for Applications (IDNA), August 2010."@en .
+
+idna:rfc5894 a markup:NormativePublication ;
+    rdfs:label "RFC 5894"@en ;
+    rdfs:comment "Internationalized Domain Names for Applications (IDNA): Background, Explanation, and Rationale, August 2010. Informational. It does not add a protocol class."@en .
+
+idna:rfc3492 a markup:NormativePublication ;
+    rdfs:label "RFC 3492"@en ;
+    rdfs:comment "Punycode: A Bootstring encoding of Unicode for Internationalized Domain Names in Applications (IDNA), March 2003. A member of this ontology."@en .
+
+idna:uts46 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "UTS #46 revision 36"@en ;
+    rdfs:comment "Unicode IDNA Compatibility Processing, revision 36, dated 2026-08-31, Unicode 18.0.0. The pinned copy is references/tr46-36.html. The undated latest URL is not this edition."@en .
+
+# T4 citations. No owl:imports of an ontology for these works.
+idna:unicode52 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 5.2.0"@en ;
+    rdfs:comment "Cited by the August 2010 IDNA RFCs for the character repertoire of those tables. T4: no ontology of this version is imported."@en .
+
+idna:unicode18 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 18.0.0"@en ;
+    rdfs:comment "UTS #46 revision 36 is reissued for this version. The bibliography also points at an undated latest URL, which is not a dated match. T4: https://hiltonroscoe.com/ns/gufo/unicode# has no ontology."@en .
+
+idna:uax44 a markup:ReferencedPublication ;
+    rdfs:label "UAX #44"@en ;
+    rdfs:comment "Character database cited by UTS #46 at an undated URL, including NFKC_Casefold. T4: no ontology is imported, and no code point is declared here."@en .
+
+idna:rfc1034 a markup:ReferencedPublication ;
+    rdfs:label "RFC 1034"@en ;
+    rdfs:comment "Domain names, concepts and facilities, November 1987. T4: no ontology. A DNS label is not redeclared as a second class from that document."@en .
+
+idna:rfc1035 a markup:ReferencedPublication ;
+    rdfs:label "RFC 1035"@en ;
+    rdfs:comment "Domain names, implementation and specification, November 1987. T4: no ontology."@en .
+
+idna:rfc1123 a markup:ReferencedPublication ;
+    rdfs:label "RFC 1123"@en ;
+    rdfs:comment "Requirements for Internet hosts, application and support, October 1989. LDH syntax is discussed against this host rule. T4: no ontology."@en .
+
+idna:ascii1968 a markup:ReferencedPublication ;
+    rdfs:label "ANSI X3.4-1968"@en ;
+    rdfs:comment "USA Code for Information Interchange, 1968, the ASCII edition RFC 5890 names as definitive for the Internet. T4: no ontology."@en .
+
+idna:rfc3490 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3490"@en ;
+    rdfs:comment "IDNA2003, March 2003. Cited as the protocol IDNA2008 obsoletes and as the system UTS #46 stays compatible with. T4: no ontology. This ontology does not subclass an IDNA2003 language."@en .
+
+idna:rfc3454 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3454"@en ;
+    rdfs:comment "Stringprep, December 2002. Informative for IDNA2008, and part of the IDNA2003 cluster UTS #46 names. T4: no ontology. IDNA2008 does not use stringprep as its mapping."@en .
+
+idna:rfc3491 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3491"@en ;
+    rdfs:comment "Nameprep, March 2003. A stringprep profile of IDNA2003. T4: no ontology."@en .
+
+idna:mappingDraft a markup:ReferencedPublication ;
+    rdfs:label "IDNA2008 mapping draft"@en ;
+    rdfs:comment "The mapping work in progress named by the August 2010 RFCs. It is not a member of this ontology. T4: not axiomatized. UTS #46 is the compatibility mapping this ontology does axiomatize."@en .

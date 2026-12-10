@@ -1,0 +1,145 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/idna#idna-cq> a owl:Ontology ;
+    dc:title "gUFO-IDNA label and protocol questions"@en ;
+    rdfs:comment "Positive: the closed sets and the inferred label and event types. Negative: a sixth derived value, and a label that is both a U-label and an LDH label, are inconsistent. Disjoint pairs are asserted."@en .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-example-a-is-ldh> a cq:Question ;
+    cq:id "example-a-is-ldh" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX idna: <https://hiltonroscoe.com/ns/gufo/idna#>
+        ASK { idna:exampleA a idna:LdhLabel }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-example-u-is-internationalized> a cq:Question ;
+    cq:id "example-u-is-internationalized" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX idna: <https://hiltonroscoe.com/ns/gufo/idna#>
+        ASK { idna:exampleU a idna:InternationalizedLabel }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-five-derived> a cq:Question ;
+    cq:id "five-derived-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    cq:sparql """
+        PREFIX idna: <https://hiltonroscoe.com/ns/gufo/idna#>
+        SELECT ?value WHERE {
+            VALUES ?value { idna:pvalid idna:contextj idna:contexto idna:derivedDisallowed idna:derivedUnassigned }
+            ?value a idna:DerivedPropertyValue .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-five-statuses> a cq:Question ;
+    cq:id "five-mapping-statuses" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    cq:sparql """
+        PREFIX idna: <https://hiltonroscoe.com/ns/gufo/idna#>
+        SELECT ?status WHERE {
+            VALUES ?status { idna:statusValid idna:statusIgnored idna:statusMapped idna:statusDeviation idna:statusDisallowed }
+            ?status a idna:MappingStatus .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-registration-is-event> a cq:Question ;
+    cq:id "registration-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX idna: <https://hiltonroscoe.com/ns/gufo/idna#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { idna:exampleRegistration a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-ace-prefix> a cq:Question ;
+    cq:id "ace-prefix" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX idna: <https://hiltonroscoe.com/ns/gufo/idna#>
+        ASK { idna:acePrefix a idna:AcePrefix }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-nontransitional> a cq:Question ;
+    cq:id "nontransitional-mode" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX idna: <https://hiltonroscoe.com/ns/gufo/idna#>
+        ASK { idna:nontransitional a idna:ProcessingMode }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-sixth-derived> a cq:Question ;
+    cq:id "sixth-derived-value" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+idna:notADerivedValue a idna:DerivedPropertyValue ;
+    owl:differentFrom idna:pvalid, idna:contextj, idna:contexto, idna:derivedDisallowed, idna:derivedUnassigned .""" .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-both-labels> a cq:Question ;
+    cq:id "ulabel-and-ldh" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+idna:bothLabels a idna:ULabel, idna:LdhLabel .""" .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-both-protocols> a cq:Question ;
+    cq:id "idna2008-and-uts46" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+idna:bothProtocols a idna:Idna2008, idna:Uts46Processing .""" .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-both-events> a cq:Question ;
+    cq:id "registration-and-lookup" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+idna:bothEvents a idna:Registration, idna:Lookup .""" .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-ulabel-disjoint-ldh> a cq:Question ;
+    cq:id "ulabel-disjoint-ldh" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left idna:ULabel ;
+    cq:right idna:LdhLabel .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-rtl-disjoint-ltr> a cq:Question ;
+    cq:id "rtl-disjoint-ltr" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left idna:RtlLabel ;
+    cq:right idna:LtrLabel .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-protocols-disjoint> a cq:Question ;
+    cq:id "idna2008-disjoint-uts46" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left idna:Idna2008 ;
+    cq:right idna:Uts46Processing .
+
+<https://hiltonroscoe.com/ns/gufo/idna#cq-events-disjoint> a cq:Question ;
+    cq:id "registration-disjoint-lookup" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left idna:Registration ;
+    cq:right idna:Lookup .
