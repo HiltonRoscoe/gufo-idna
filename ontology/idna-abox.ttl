@@ -1,0 +1,38 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/idna#idna-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/idna#> , <https://hiltonroscoe.com/ns/gufo/idna#idna> ;
+    dc:title "gUFO-IDNA examples"@en ;
+    rdfs:comment "Examples that make the competency questions non-vacuous. A forbidden combination is an inconsistency probe in the catalog, not an asserted axiom."@en .
+
+idna:exampleU a idna:ULabel , gufo:AbstractIndividual ;
+    rdfs:label "example U-label"@en ;
+    rdfs:comment "One valid Unicode label. It is not an LDH label."@en .
+
+idna:exampleA a idna:ALabel , gufo:AbstractIndividual ;
+    rdfs:label "example A-label"@en ;
+    rdfs:comment "The ASCII form of a U-label. It is an LDH label."@en .
+
+idna:exampleNr a idna:NrLdhLabel , gufo:AbstractIndividual ;
+    rdfs:label "example NR-LDH label"@en ;
+    rdfs:comment "An ordinary LDH label that is not reserved."@en .
+
+idna:exampleIdn a idna:InternationalizedDomainName , gufo:AbstractIndividual ;
+    rdfs:label "example internationalized domain name"@en ;
+    idna:hasLabel idna:exampleU .
+
+idna:exampleRegistration a idna:Registration , gufo:Event ;
+    rdfs:label "example registration"@en ;
+    rdfs:comment "One registration occurrence. It is not a lookup."@en .
+
+idna:exampleLookup a idna:Lookup , gufo:Event ;
+    rdfs:label "example lookup"@en ;
+    rdfs:comment "One lookup occurrence. It is not a registration."@en .
+
+idna:exampleToAscii a idna:ToAscii , gufo:Event ;
+    rdfs:label "example ToASCII"@en ;
+    rdfs:comment "One compatibility-processing occurrence that produces ASCII."@en .

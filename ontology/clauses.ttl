@@ -1,0 +1,199 @@
+@prefix idna: <https://hiltonroscoe.com/ns/gufo/idna#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/idna#clauses> a owl:Ontology ;
+    dc:title "gUFO-IDNA clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for the pinned IDNA2008 RFCs and UTS #46 revision 36. Numbers are qualified by document because section numbers repeat. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Other sections are not leaves of this claim."@en .
+
+idna:Clause-rfc5890-1-1 a cov:Clause ;
+    cov:clauseNumber "rfc5890-1.1" ; cov:clauseTitle "IDNA2008"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-2-3-1 a cov:Clause ;
+    cov:clauseNumber "rfc5890-2.3.1" ; cov:clauseTitle "LDH Label"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-2-3-2-1 a cov:Clause ;
+    cov:clauseNumber "rfc5890-2.3.2.1" ; cov:clauseTitle "IDNA-valid strings, A-label, and U-label"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-2-3-2-2 a cov:Clause ;
+    cov:clauseNumber "rfc5890-2.3.2.2" ; cov:clauseTitle "NR-LDH Label"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-2-3-2-3 a cov:Clause ;
+    cov:clauseNumber "rfc5890-2.3.2.3" ; cov:clauseTitle "Internationalized Domain Name and Internationalized Label"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-2-3-2-4 a cov:Clause ;
+    cov:clauseNumber "rfc5890-2.3.2.4" ; cov:clauseTitle "Label Equivalence"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-2-3-2-5 a cov:Clause ;
+    cov:clauseNumber "rfc5890-2.3.2.5" ; cov:clauseTitle "ACE Prefix"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-2-3-2-6 a cov:Clause ;
+    cov:clauseNumber "rfc5890-2.3.2.6" ; cov:clauseTitle "Domain Name Slot"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5890-4-2 a cov:Clause ;
+    cov:clauseNumber "rfc5890-4.2" ; cov:clauseTitle "U-label Lengths"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    cov:numericLimit true .
+
+idna:Clause-rfc5891-4 a cov:Clause ;
+    cov:clauseNumber "rfc5891-4" ; cov:clauseTitle "Registration Protocol"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5891-4-2-2 a cov:Clause ;
+    cov:clauseNumber "rfc5891-4.2.2" ; cov:clauseTitle "Rejection of Characters That Are Not Permitted"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5891-4-2-3-1 a cov:Clause ;
+    cov:clauseNumber "rfc5891-4.2.3.1" ; cov:clauseTitle "Hyphen Restrictions"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5891-4-2-3-2 a cov:Clause ;
+    cov:clauseNumber "rfc5891-4.2.3.2" ; cov:clauseTitle "Leading Combining Marks"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5891-4-2-3-3 a cov:Clause ;
+    cov:clauseNumber "rfc5891-4.2.3.3" ; cov:clauseTitle "Contextual Rules"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5891-4-3 a cov:Clause ;
+    cov:clauseNumber "rfc5891-4.3" ; cov:clauseTitle "Registry Restrictions"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5891-4-4 a cov:Clause ;
+    cov:clauseNumber "rfc5891-4.4" ; cov:clauseTitle "Punycode Conversion"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5891-5 a cov:Clause ;
+    cov:clauseNumber "rfc5891-5" ; cov:clauseTitle "Domain Name Lookup Protocol"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5892-2 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2" ; cov:clauseTitle "Category Definitions Used to Calculate Derived Property Value"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5892-2-1 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.1" ; cov:clauseTitle "LetterDigits"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-2 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.2" ; cov:clauseTitle "Unstable"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-3 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.3" ; cov:clauseTitle "IgnorableProperties"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-4 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.4" ; cov:clauseTitle "IgnorableBlocks"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-5 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.5" ; cov:clauseTitle "LDH"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-6 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.6" ; cov:clauseTitle "Exceptions"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-7 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.7" ; cov:clauseTitle "BackwardCompatible"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-8 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.8" ; cov:clauseTitle "JoinControl"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-9 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.9" ; cov:clauseTitle "OldHangulJamo"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-rfc5892-2-10 a cov:Clause ;
+    cov:clauseNumber "rfc5892-2.10" ; cov:clauseTitle "Unassigned"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5892-3 a cov:Clause ;
+    cov:clauseNumber "rfc5892-3" ; cov:clauseTitle "Calculation of the Derived Property"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5892-4 a cov:Clause ;
+    cov:clauseNumber "rfc5892-4" ; cov:clauseTitle "Code Points"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc5893-2 a cov:Clause ;
+    cov:clauseNumber "rfc5893-2" ; cov:clauseTitle "The Bidi Rule"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc3492-5 a cov:Clause ;
+    cov:clauseNumber "rfc3492-5" ; cov:clauseTitle "Parameter values for Punycode"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc3492-6-2 a cov:Clause ;
+    cov:clauseNumber "rfc3492-6.2" ; cov:clauseTitle "Decoding procedure"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-rfc3492-6-3 a cov:Clause ;
+    cov:clauseNumber "rfc3492-6.3" ; cov:clauseTitle "Encoding procedure"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-1-3 a cov:Clause ;
+    cov:clauseNumber "uts46-1-3-transition-considerations" ; cov:clauseTitle "Transition Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-1-3-2 a cov:Clause ;
+    cov:clauseNumber "uts46-1-3-2-deviations" ; cov:clauseTitle "Deviations"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-2 a cov:Clause ;
+    cov:clauseNumber "uts46-2-unicode-idna-compatibility-processing" ; cov:clauseTitle "Unicode IDNA Compatibility Processing"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-3-1 a cov:Clause ;
+    cov:clauseNumber "uts46-3-1-std3-rules" ; cov:clauseTitle "STD3 Rules"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-4-1-1 a cov:Clause ;
+    cov:clauseNumber "uts46-4-1-1-usestd3asciirules" ; cov:clauseTitle "UseSTD3ASCIIRules"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-4-2 a cov:Clause ;
+    cov:clauseNumber "uts46-4-2-toascii" ; cov:clauseTitle "ToASCII"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-4-3 a cov:Clause ;
+    cov:clauseNumber "uts46-4-3-tounicode" ; cov:clauseTitle "ToUnicode"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-5 a cov:Clause ;
+    cov:clauseNumber "uts46-5-idna-mapping-table" ; cov:clauseTitle "IDNA Mapping Table"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-6 a cov:Clause ;
+    cov:clauseNumber "uts46-6-mapping-table-derivation" ; cov:clauseTitle "Mapping Table Derivation"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-step-1 a cov:Clause ;
+    cov:clauseNumber "uts46-step-1-define-a-base-mapping" ; cov:clauseTitle "Step 1: Define a base mapping"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-uts46-step-2 a cov:Clause ;
+    cov:clauseNumber "uts46-step-2-specify-the-base-valid-set" ; cov:clauseTitle "Step 2: Specify the base valid set"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-uts46-step-3 a cov:Clause ;
+    cov:clauseNumber "uts46-step-3-specify-the-base-exclusion-set" ; cov:clauseTitle "Step 3: Specify the base exclusion set"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-uts46-step-4 a cov:Clause ;
+    cov:clauseNumber "uts46-step-4-specify-the-deviation-set" ; cov:clauseTitle "Step 4: Specify the deviation set"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-uts46-step-5 a cov:Clause ;
+    cov:clauseNumber "uts46-step-5-specify-changes-for-backward-compatibility" ; cov:clauseTitle "Step 5: Specify changes for backward compatibility"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-uts46-step-6 a cov:Clause ;
+    cov:clauseNumber "uts46-step-6-produce-the-initial-status-and-mapping-values" ; cov:clauseTitle "Step 6: Produce the initial Status and Mapping values"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+idna:Clause-uts46-step-7 a cov:Clause ;
+    cov:clauseNumber "uts46-step-7-produce-the-final-status-and-mapping-values" ; cov:clauseTitle "Step 7: Produce the final Status and Mapping values"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
+
+idna:Clause-uts46-9 a cov:Clause ;
+    cov:clauseNumber "uts46-9-idna-derived-property" ; cov:clauseTitle "IDNA Derived Property"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true .
