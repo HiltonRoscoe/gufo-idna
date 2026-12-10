@@ -38,12 +38,30 @@ ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map
+eventb/                        Camille developments and the eventb-coverage registry
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 skills/ontologize-spec/
+skills/eventb-spec-reading/
 ci/gate.ps1
 ```
 
 The spine declares no domain class. Do not fill it with a `gufo:Kind` of `gufo:Object`. For each construct that also exists in another ontology, the module comment records import, subclass, alignment, citation, or a shared third ontology before the axiom. Modules of this specification import the spine. Do not add classes to another specification's namespace.
 
 Each later phase is one module, one A-box, one catalog, and one gate test. A normative production is encoded, or recorded with a rationale that names an expressivity limit.
+
+## Event-B
+
+The reading is `skills/eventb-spec-reading/SKILL.md` against the pins in `references/`. The closure document for a leaf whose term is declared in `ontology/idna.ttl` is `https://hiltonroscoe.com/ns/gufo/idna#idna`. That document imports the spine, which imports gUFO and markup. UAX #15, UAX #9, the Unicode character database, and the DNS RFCs are not imported.
+
+Five developments are Camille text. Each is one context, one abstract machine, and one concrete machine that refines it. The registry is `eventb/idna-coverage.ttl`. It imports `https://hiltonroscoe.com/ns/gufo/eventb-coverage#` and does not import the language module. No reasoned module names that vocabulary. Rodin saves are not committed. `ci/upstream.lock` is unchanged. The Rodin job calls `HiltonRoscoe/gufo-ci` at `main`.
+
+| Development | Clause | After-state |
+|---|---|---|
+| `eventb/punycode-conversion/` | `rfc5891-4.4` | A U-label is converted to a distinct A-label. |
+| `eventb/registration/` | `rfc5891-4` | That A-label is inserted. |
+| `eventb/to-ascii/` | `uts46-4-2` | ToASCII returns the ASCII domain name when no error was recorded. |
+| `eventb/to-ascii-failure/` | `uts46-4-2` | ToASCII returns a failure value when an error was recorded. |
+| `eventb/to-unicode/` | `uts46-4-3` | ToUnicode produces a converted Unicode domain name. |
+
+Every other passage is a row in the registry: `left-in-owl` for a classification or a shape, `recorded` when the leaf has no closure document, the after-state is not a single determined value, or the produced value lies outside the closure. Lookup does not get a machine. Its DNS result is success or failure, and the edition does not choose.

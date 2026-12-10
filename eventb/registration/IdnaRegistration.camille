@@ -1,0 +1,15 @@
+context IdnaRegistration /* Carriers for clause rfc5891-4. ULabel and ALabel stay the closure classes. Phase is machine state. */
+
+sets
+  ULabel /* Individuals of idna:ULabel. */
+  ALabel /* Individuals of idna:ALabel. The value inserted in the zone. */
+  Phase /* pending or inserted. Not an OWL class. */
+
+constants
+  pending
+  inserted
+
+axioms
+  @phases partition(Phase,{pending},{inserted}) /* The two phases are distinct and exhaust Phase. */
+
+end

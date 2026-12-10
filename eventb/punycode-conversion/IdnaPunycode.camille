@@ -1,0 +1,15 @@
+context IdnaPunycode /* Carriers for clause rfc5891-4.4. ULabel and ALabel are the closure classes. Phase is machine state, not a gUFO class and not a second enumeration. */
+
+sets
+  ULabel /* Individuals of idna:ULabel. Not an A-label. */
+  ALabel /* Individuals of idna:ALabel. Not a U-label. */
+  Phase /* pending or converted. Not an OWL class. */
+
+constants
+  pending
+  converted
+
+axioms
+  @phases partition(Phase,{pending},{converted}) /* The two phases are distinct and exhaust Phase. */
+
+end

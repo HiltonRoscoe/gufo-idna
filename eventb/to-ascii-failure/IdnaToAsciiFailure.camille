@@ -1,0 +1,13 @@
+context IdnaToAsciiFailure /* Phase for clause uts46-4-2 failure. failed is machine state. It is not a gUFO class. */
+
+sets
+  Phase /* pending or failed. Not an OWL class. */
+
+constants
+  pending
+  failed
+
+axioms
+  @phases partition(Phase,{pending},{failed}) /* The two phases are distinct and exhaust Phase. */
+
+end

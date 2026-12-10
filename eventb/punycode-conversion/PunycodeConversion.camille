@@ -1,0 +1,27 @@
+machine PunycodeConversion /* Clause rfc5891-4.4. A U-label is converted to an A-label. The two individuals stay distinct. */
+
+sees IdnaPunycode
+
+variables
+  phase /* pending, then converted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event convert /* Encode a U-label. The A-label is a different individual. */
+  any u a
+  where
+  @grd_phase phase=pending
+  @grd_u u∈ULabel
+  @grd_a a∈ALabel
+  then
+  @act_phase phase ≔ converted
+  end
+
+end

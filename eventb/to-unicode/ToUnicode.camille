@@ -1,0 +1,27 @@
+machine ToUnicode /* Clause uts46-4-3. ToUnicode always produces a converted Unicode domain name. The prospective name and the converted name stay distinct. */
+
+sees IdnaToUnicode
+
+variables
+  phase /* pending, then unicodeForm. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event toUnicode /* Produce the Unicode form. An error signal does not suppress the string. */
+  any source result
+  where
+  @grd_phase phase=pending
+  @grd_source source∈DomainName
+  @grd_result result∈DomainName
+  then
+  @act_phase phase ≔ unicodeForm
+  end
+
+end

@@ -1,0 +1,35 @@
+machine PunycodeConversion_flag /* Superposition. phase is retained. prefixed is the ACE prefix on the A-label. The gluing invariant is phase = converted exactly when prefixed is TRUE. */
+
+refines PunycodeConversion
+
+sees IdnaPunycode
+
+variables
+  phase /* Retained from PunycodeConversion. */
+  prefixed /* The ACE prefix has been added. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_prefixed prefixed∈BOOL
+  @glue phase=converted⇔prefixed=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_prefixed prefixed ≔ FALSE
+  end
+
+  event convert /* Same guards as the abstract conversion. Sets the prefix flag. */
+  refines convert
+  any u a
+  where
+  @grd_phase phase=pending
+  @grd_u u∈ULabel
+  @grd_a a∈ALabel
+  then
+  @act_phase phase ≔ converted
+  @act_flag prefixed ≔ TRUE
+  end
+
+end

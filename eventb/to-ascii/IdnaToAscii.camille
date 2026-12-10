@@ -1,0 +1,14 @@
+context IdnaToAscii /* Carriers for clause uts46-4-2 success. DomainName is the closure class of the returned name. Phase is machine state. */
+
+sets
+  DomainName /* Individuals of idna:DomainName. */
+  Phase /* pending or asciiForm. Not an OWL class. */
+
+constants
+  pending
+  asciiForm
+
+axioms
+  @phases partition(Phase,{pending},{asciiForm}) /* The two phases are distinct and exhaust Phase. */
+
+end
